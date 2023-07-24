@@ -5,7 +5,8 @@ import Home from './pages/Home';
 import Sign from './pages/Sign';
 import Notes from './pages/Notes';
 import My from './pages/My';
-import Groups from './pages/Groups';
+import Groups from './pages/Groups/Groups';
+import Join from './pages/Groups/Join';
 import Edit from './pages/Edit';
 import Tools from './pages/Tools';
 import NotFound from './pages/NotFound';
@@ -32,6 +33,7 @@ export default function App() {
 
           <Route path="/notes" element={<Notes />} />
           <Route path="/my" element={<My />} />
+          <Route path="/join" element={<Join />} />
           <Route path="/groups" element={<Groups />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/edit" element={<Edit />} />

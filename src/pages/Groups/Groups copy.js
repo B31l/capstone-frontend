@@ -1,5 +1,10 @@
 import * as React from 'react';
-import '../tmp.css';
+import '../../tmp.css'
+
+import InfoBar from './InfoBar';
+import Input from './Input';
+import Messages from './Messages';
+import TextContainer from './TextContainer';
 
 export default function Groups() {
   const [clientId] = React.useState(Math.floor(new Date().getTime() / 1000));
