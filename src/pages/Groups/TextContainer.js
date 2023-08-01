@@ -10,7 +10,7 @@ function TextContainer({ users }) {
             <h3>
               {users.map(({ name }) => (
                 <Box key={name } sx={{display:'flex'}}>
-                  <MarkChatUnreadIcon sx={{display:'flex',m:0.5, marginLeft:5 , color:'green'}} />
+                  <MarkChatUnreadIcon sx={{display:'flex',m:0.5, marginLeft:3 , color:'green'}} />
                   {name}
                 </Box>
               ))}

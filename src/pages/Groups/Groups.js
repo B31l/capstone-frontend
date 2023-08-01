@@ -5,6 +5,7 @@ import InfoBar from './InfoBar';
 import Input from './Input';
 import Messages from './Messages';
 import TextContainer from './TextContainer';
+import { Box } from '@mui/material';
 
 
 export default function Groups({room}) {
@@ -12,6 +13,7 @@ export default function Groups({room}) {
   const [websckt, setWebsckt] = React.useState();
   const [message, setMessage] = React.useState('');
   const [messages, setMessages] = React.useState([]);
+  const [users, setUsers] = React.useState([])
   React.useEffect(() => {
     const url = `ws://localhost:8000/ws/${clientId}`;
     const ws = new WebSocket(url);
@@ -26,6 +28,20 @@ export default function Groups({room}) {
     return () => ws.close();
   }, [clientId]);
 
+  // // roomData 이벤트 리스너를 등록
+  // React.useEffect(() => {
+  //   if (!websckt) return; 
+  //   const handleRoomData = ({ users }) => {
+  //     setUsers(users);
+  //   };
+  //   websckt.on('roomData', handleRoomData);
+
+  //   return () => {
+  //     // 컴포넌트가 언마운트될 때 이벤트 리스너 해제
+  //     websckt.off('roomData', handleRoomData);
+  //   };
+  // }, [websckt]);
+
   const sendMessage = () => {
     websckt.send(message);
     websckt.onmessage = (e) => setMessages([...messages, JSON.parse(e.data)]);
@@ -33,18 +49,19 @@ export default function Groups({room}) {
   };
 
   return (
-    <div className="chat-outerContainer">
+    <div style={{width:'100%', height:'80%'}}>
       <h1>Chat</h1>
       <h2>your client id: {clientId} </h2>
+    <div className="chat-outerContainer">
       <div className="Container">
         <InfoBar room={room}/>
         <Messages messages={messages} name={clientId} />
         <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
-        
-       
       </div>
-      
-      {/* <TextContainer users={clientId} />  */}
+      <Box sx={{height:'100%', width:'30%', background:'#F5F5F5', borderRadius:'0 4px 4px 0'}}>
+        <TextContainer users={users} />
+      </Box>
+    </div>
     </div>
   );
 }

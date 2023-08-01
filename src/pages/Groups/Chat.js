@@ -71,7 +71,9 @@ const Chat = ({ location }) => {
         <Messages messages={messages} name={name} />
         <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
       </div>
-      <TextContainer users={users} />
+      <Box sx={{height:'60%', width:'10%', background:'#F5F5F5', borderRadius:'0 4px 4px 0'}}>
+        <TextContainer users={users} />
+      </Box>
     </div>
   )
 }

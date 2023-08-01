@@ -13,8 +13,7 @@ function InfoBar({room}) {
       alignItems: 'center',
       justifyContent: 'space-between',
       background: '#2979FF',
-      borderRadius: '4px 4px 0 0',
-      height: '50px',
+      height: '60px',
       width: '100%'
     }}>
       <Box sx={{alignItems: 'center', m:1, display:'flex', color: 'white'}}>
@@ -22,7 +21,7 @@ function InfoBar({room}) {
         <h3 >{room}</h3>
       </Box>
       <Box sx={{alignItems: 'center', m:2, display:'flex', color: 'white'}}>
-        <a href='/join'>
+        <a href='/'>
           <CloseIcon />
         </a>
       </Box>
