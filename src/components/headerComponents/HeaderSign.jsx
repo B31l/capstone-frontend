@@ -28,6 +28,7 @@ const style = {
   bgcolor: 'background.paper',
   boxShadow: 24,
   p: 4,
+  borderRadius: 1
 };
 
 export default function HeaderSign({ username = false }) {
@@ -133,8 +134,8 @@ export default function HeaderSign({ username = false }) {
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description">
             <Box sx={style}>
-              <Typography id="modal-modal-title" variant="h6" component="h2">
-                소셜 게정으로 로그인
+              <Typography id="modal-modal-title" variant="h6" component="h2" textAlign={"center"}>
+                소셜 계정으로 로그인
               </Typography>
               <Typography id="modal-modal-description" sx={{ mt: 2 }}></Typography>
               <SocialButton social="google" />
