@@ -95,9 +95,10 @@ header .header-in .header-left {
   line-height: 4rem;
 }
 header .header-in .header-left img {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 5.5rem;
+  /* height: 1.5rem; */
   margin-right: 1.5rem;
+  margin-bottom: 0.3rem;
 }
 header .header-in .header-right {
   float: right;

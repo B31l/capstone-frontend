@@ -16,7 +16,7 @@ export default function Header() {
         <div className="header-left">
           <HeaderDrawer />
           <Link to="/" className="header-button home">
-            <img src={logo} alt="logo" />
+            <img src={logo} alt="logo"/>
           </Link>
 
           <ButtonGroup variant="text">

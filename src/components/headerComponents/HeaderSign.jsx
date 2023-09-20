@@ -124,8 +124,8 @@ export default function HeaderSign({ username = false }) {
           </Menu>{' '}
         </Stack>
       ) : (
-        <div>
-          <Button variant="contained" size="large" sx={{ height: '2.5rem' }} onClick={modalOpen}>
+        <div style={{textAlign: 'center'}}>
+          <Button variant="contained" size="large" sx={{ height: '2.5rem'}} onClick={modalOpen}>
             로그인
           </Button>
           <Modal
