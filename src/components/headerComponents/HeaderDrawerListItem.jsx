@@ -1,11 +1,13 @@
 import * as React from 'react';
+import { Link } from 'react-router-dom';
 import { ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import InboxIcon from '@mui/icons-material/MoveToInbox';
 
-export default function HeaderDrawerListItem({ text, variant = 'text', children }) {
+export default function HeaderDrawerListItem({ text, variant = 'text', children, route }) {
   const COLOR = '#434C5E';
   return (
-    <ListItem key={text} disablePadding>
+
+    <ListItem key={text} disablePadding component={Link} to={`/${route}`}>
       <ListItemButton
         sx={{
           height: 32,
@@ -17,5 +19,6 @@ export default function HeaderDrawerListItem({ text, variant = 'text', children 
         <ListItemText primary={text} sx={{ marginLeft: -1.5 }} />
       </ListItemButton>
     </ListItem>
+    
   );
 }

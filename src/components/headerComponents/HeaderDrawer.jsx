@@ -36,15 +36,15 @@ export default function HeaderDrawer() {
               새 노트 만들기
             </Button>
             {/* <Divider /> */}
-            <HeaderDrawerListItem text="홈" children={<HomeOutlinedIcon />} />
-            <HeaderDrawerListItem text="노트" children={<AutoStoriesOutlinedIcon />} />
-            <HeaderDrawerListItem text="그룹" children={<WorkspacesIcon />} />
-            <HeaderDrawerListItem text="My H1" children={<CoPresentOutlinedIcon />} />
+            <HeaderDrawerListItem text="홈" children={<HomeOutlinedIcon />} route=''/>
+            <HeaderDrawerListItem text="노트" children={<AutoStoriesOutlinedIcon />} route='notes'/>
+            <HeaderDrawerListItem text="그룹" children={<WorkspacesIcon />} route='join'/>
+            <HeaderDrawerListItem text="My H1" children={<CoPresentOutlinedIcon />} route='profile'/>
           </List>
         </Box>
       </Stack>
       <Stack>
-        <p>ㅎㅇ</p>
+        {/* <p>ㅎㅇ</p> */}
       </Stack>
     </Stack>
   );

@@ -73,15 +73,16 @@ export default function HeaderTools() {
           }}>
           <HeaderToolsItem
             title="Calandar"
-            text="#Todo #일정 관리"
-            children={<img src={tools_calandar} alt="tools_calandar" />}
+            text="#프로필 #일정 관리"
+            children={<img src={tools_calandar} alt="tools_calandar"
+            route="cal" />}
           />
+          {/* <Divider className="margin-zero" />
+          <HeaderToolsItem title="Calandar" children={<AutoStoriesOutlinedIcon />} /> */}
           <Divider className="margin-zero" />
-          <HeaderToolsItem title="Calandar" children={<AutoStoriesOutlinedIcon />} />
-          <Divider className="margin-zero" />
-          <HeaderToolsItem title="그룹" children={<WorkspacesIcon />} />
-          <Divider className="margin-zero" />
-          <HeaderToolsItem title="My H1" children={<CoPresentOutlinedIcon />} />
+          <HeaderToolsItem title="그룹" children={<WorkspacesIcon />} route="join"/>
+          {/* <Divider className="margin-zero" />
+          <HeaderToolsItem title="My H1" children={<CoPresentOutlinedIcon />} route="profile"/> */}
         </Menu>
       </React.Fragment>
     </div>
