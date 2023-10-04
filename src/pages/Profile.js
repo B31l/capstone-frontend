@@ -28,7 +28,7 @@ export default function Profile() {
   //   });
   // }, []);
   return (
-    <div style={{ display: 'flex' }}>
+    <div>
       <ProfileLeft name={name} uid={uid} info={info} />
       <ProfileRight />
     </div>

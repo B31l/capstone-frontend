@@ -21,7 +21,7 @@ export default function ProfileRight() {
   }
 
   return (
-    <div style={{ width: '720px' }}>
+    <div style={{ width: '100%' }}>
       <Schedule></Schedule>
       {/* <StudyTime studyTime={userStudyTime}></StudyTime>
       <button onClick={MoveToEdit}>수정</button> */}
