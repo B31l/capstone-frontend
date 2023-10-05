@@ -34,7 +34,7 @@ export default function App() {
           <Route path="/notes" element={<Notes />} />
           <Route path="/my" element={<My />} />
           <Route path="/join" element={<Join />} />
-          <Route path="/groups" element={<Join />} />
+          <Route path="/groups" element={<Groups />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/edit" element={<Edit />} />
 

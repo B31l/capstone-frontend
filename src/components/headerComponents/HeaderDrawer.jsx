@@ -1,5 +1,6 @@
 import * as React from 'react';
 import HeaderSign from './HeaderSign';
+import { Link } from 'react-router-dom';
 
 import { Box, Button, Drawer, Divider, IconButton, List, Stack } from '@mui/material';
 import TableRowsIcon from '@mui/icons-material/TableRows';
@@ -27,14 +28,17 @@ export default function HeaderDrawer() {
           sx={{ width: '15rem' }}
           role="presentation"
           onClick={drawerClose}
-          onKeyDown={drawerClose}>
+          onKeyDown={drawerClose}
+          >
           <List sx={{ padding: '1rem' }}>
+          <Link to="/notes" className="nav-link">
             <Button
               variant="contained"
               startIcon={<AddIcon />}
               sx={{ width: '100%', margin: '0 0 0.5rem' }}>
               새 노트 만들기
             </Button>
+            </Link>
             {/* <Divider /> */}
             <HeaderDrawerListItem text="홈" children={<HomeOutlinedIcon />} route=''/>
             <HeaderDrawerListItem text="노트" children={<AutoStoriesOutlinedIcon />} route='notes'/>

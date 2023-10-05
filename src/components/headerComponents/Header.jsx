@@ -25,7 +25,7 @@ export default function Header() {
                 Notes
               </Button>
             </Link>
-            <Link to="/groups" className="nav-link">
+            <Link to="/join" className="nav-link">
               <Button variant="text" startIcon={<WorkspacesIcon />}>
                 Groups
               </Button>
