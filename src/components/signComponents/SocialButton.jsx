@@ -74,3 +74,25 @@ export default function SocialButton({ social }) {
     </button>
   );
 }
+
+// export default function SocialButton({ social }) {
+//   const REST_API_KEY_KAKAO = '50e0a36d16e7640df3908f7f6406099c';
+//   const REDIRECT_URI_KAKAO = 'http://localhost:3000/oauth/kakao/callback';
+//   const KAKAO_URL = `https://kauth.kakao.com/oauth/authorize?client_id=${REST_API_KEY_KAKAO}&redirect_uri=${REDIRECT_URI_KAKAO}&response_type=code`;
+  
+//   // const URL = {
+//   //   kakao: `https://kauth.kakao.com/oauth/authorize?client_id=${REST_API_KEY}&redirect_uri=${REDIRECT_URI}&response_type=code`,
+//   // };
+
+//   return (
+//     // <button onClick={() => (window.location.href = KAKAO_URL)}>카카오 로그인</button>
+//     <button className="social-button" onClick={() => (window.location.href = KAKAO_URL)} style={{ background: social_map[social].background }}>
+//       <svg className="social-button-svg" style={{ background: social_map[social].background }} width="24" height="24">
+//         {social_map[social].path.map((element) => (
+//           <path d={element[0]} fill={element[1]} />
+//         ))}
+//       </svg>
+//       <span>{social_map[social].title.en}</span>
+//     </button>
+//   );
+// }

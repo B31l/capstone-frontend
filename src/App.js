@@ -23,6 +23,11 @@ import Profile from './pages/Profile';
 import Scheduler from './pages/Scheduler'
 
 import Auth from './Auth';
+import KakaoCallback from './KakaoCallback';
+
+import { Provider } from 'react-redux';
+import store from './slices';
+
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(true);
@@ -36,43 +41,45 @@ export default function App() {
     setIsLoggedIn(false);
   };
   return (
-    <BrowserRouter>
-      {isLoggedIn ? (
-        <Header />
-      ) : (
-        <HeaderNoLogin />
-      )}
-      {/* <Header /> */}
-      <div className="main">
-        <Routes>
-          <Route path="/" 
-          element={isLoggedIn ? (
-            <Home />
-            ) : (
-              <HomeNoLogin />
-            )} />
-          <Route path="/homenologin" element={<HomeNoLogin />} />
-          <Route path="/sign" element={<Sign />} />
+    <Provider store={store}>
+      <BrowserRouter>
+        {isLoggedIn ? (
+          <Header />
+        ) : (
+          <HeaderNoLogin />
+        )}
+        <div className="main">
+          <Routes>
+            
+            <Route path="/" 
+            element={isLoggedIn ? (
+              <Home />
+              ) : (
+                <HomeNoLogin />
+              )} />
+            <Route path="/homenologin" element={<HomeNoLogin />} />
+            <Route path="/sign" element={<Sign />} />
 
-          <Route path="/sign/google" element={<GoogleLogin />} />
-          <Route path="/sign/kakao" element={<KakaoLogin />} />
-          <Route path="/sign/naver" element={<NaverLogin />} />
+            <Route path="/sign/google" element={<GoogleLogin />} />
+            <Route path="/sign/kakao" element={<KakaoLogin />} />
+            <Route path="/sign/naver" element={<NaverLogin />} />
 
-          <Route path="/notes" element={<Notes />} />
-          <Route path="/my" element={<My />} />
-          <Route path="/join" element={<Join />} />
-          <Route path="/groups" element={<Groups />} />
-          <Route path="/tools" element={<Tools />} />
-          <Route path="/edit" element={<Edit />} />
+            <Route path="/notes" element={<Notes />} />
+            <Route path="/my" element={<My />} />
+            <Route path="/join" element={<Join />} />
+            <Route path="/groups" element={<Groups />} />
+            <Route path="/tools" element={<Tools />} />
+            <Route path="/edit" element={<Edit />} />
 
-          <Route path="/Scheduler" element={<Scheduler />} />
+            <Route path="/Scheduler" element={<Scheduler />} />
 
-          <Route path="/u/:uid" element={<Home />} />
-          <Route path="*" element={<NotFound />} />
+            <Route path="/u/:uid" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
 
-          <Route path="/oauth/kakao/callback" element={<Auth />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+            <Route path="/oauth/kakao/callback" element={<KakaoCallback />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </Provider>
   );
 }
