@@ -1,27 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Button, Card, CardActions, CardContent, CardMedia, Typography } from '@mui/material';
 
 // 노트 아이디에 맞는 내용
-const readNote = (id) => {
-  axios.get(`http://localhost:8000/note/${id}`)
-  .then((Response) => {console.log(Response.data)})
-  .catch((Error) => {console.log(Error)})
-}
-
-
-// 내 노트 리스트를 보여주는 함수
-export default function NoteList() {
-  const [note, setNote] = useState([]);
-  useEffect(() => {
-    axios.get('http://localhost:8000/note').then((res) => setNote(res.data));
-  }, []);
+export default function NoteBody ({id, title, body})  {
   return (
-    <div className="note-list">
-      <ul>
-        {note.map((element) => (
-          <div key ={element.id} onClick={() => readNote(element.id)}>{element.content}</div>
-        ))}
-      </ul>
-    </div>
+    <Card sx={{ width: "100%", maxHeight: "100%", marginRight: '16px' , display:'flex'}}>
+      <CardContent>
+        <Typography gutterBottom variant="h4" component="div">
+          {title}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {body}
+        </Typography>
+     
+      </CardContent>
+    </Card>
   );
 }

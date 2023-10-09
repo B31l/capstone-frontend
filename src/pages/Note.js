@@ -1,27 +1,85 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import '../main.css';
 import NoteBody from '../components/notesComponents/NoteBody';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline';
-
+import axios from 'axios';
+import WhsiwygTitle from '../components/notesComponents/WhsiwygTitle';
+import WhsiwygBody from '../components/notesComponents/WhsiwygBody';
+import WhsiwygMenu from '../components/notesComponents/WhsiwygMenu';
 
 import { Button } from '@mui/material';
+import { useParams } from 'react-router-dom';
+
 
 export default function Note() {
+  const [readNote, setReadNote] = useState({});
+  const {id} = useParams();
+  const [isDeleted, setIsDeleted] = useState(false); 
+  const [newtitle, setNewtitle] = useState('');
+  const [newbody, setNewBody] = useState('');
+  const [isEdited, setIsEdited] = useState(false); 
   
+  useEffect(() => {
+    axios.get(`http://localhost:8000/note/${id}`).then((res) => 
+    {setReadNote(res.data);
+      setNewtitle(res.data.title);
+      setNewBody(res.data.body); 
+    });
+  }, []);
+
+
+  const deleteNote = () => {
+    axios.delete(`http://localhost:8000/note/delete/${id}`).then((res) => {
+      setIsDeleted(true); 
+    }).catch((error) => {
+      console.error('노트 삭제 중 오류가 발생했습니다:', error);
+    });
+  };
+
+  if (isDeleted) {
+    window.location.href = '/notes'; 
+    return null; 
+  }
+
+    const editNote = () => {
+
+      const updateData = {
+        title : newtitle,
+        body: newbody,
+        last_updated_date: new Date().toISOString()
+      };
+    
+      axios.put(`http://localhost:8000/note/edit/${id}`, updateData)
+        .then((res) => {
+          console.log('노트가 성공적으로 업데이트되었습니다:', res.data);
+          setIsEdited(true);
+        })
+        .catch((error) => {
+          console.error('노트 업데이트 중 오류가 발생했습니다:', error);
+        });
+    };
+    if (isEdited) {
+      window.location.href = '/notes'; 
+      return null; 
+    }
+
   return (
     <>
       
       <div style={{textAlign:"end"}}>
-        <Button startIcon={<DriveFileRenameOutlineIcon/>}>
+        <Button startIcon={<DriveFileRenameOutlineIcon/>} onClick={editNote}>
             EDIT
           </Button>
-          <Button startIcon={<DeleteSweepIcon/>} >
+          <Button startIcon={<DeleteSweepIcon/>} onClick={deleteNote}>
             DELETE
           </Button>
       </div>
-      <div className="note-wrapper">
-        <NoteBody />
+      <div className="whsiwyg-wrapper">
+       <WhsiwygTitle value={newtitle} onChange={setNewtitle} />
+        <WhsiwygBody value={newbody} onChange={setNewBody} />
+        <WhsiwygMenu last_updated={readNote.last_updated_date} />
+
       </div>
     </>
   );

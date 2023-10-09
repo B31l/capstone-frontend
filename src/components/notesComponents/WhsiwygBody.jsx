@@ -25,9 +25,20 @@ import Prism from 'prismjs';
 // uml 관련
 import uml from '@toast-ui/editor-plugin-uml';
 
-export default function WhsiwygBody({ content = '' }) {
+import DOMPurify from 'dompurify';
+
+export default function WhsiwygBody({value, onChange}) {
+
+
   const editorRef = React.useRef();
-  // const [inputValue, setInputValue] = useState('');
+
+
+  const inputChange = () => {
+    const instance = editorRef.current.getInstance();
+    const value = instance.getMarkdown();
+    onChange(DOMPurify.sanitize(value));
+  };
+
 
   const myCustomEl = document.createElement('span');
   myCustomEl.style = 'cursor: pointer;';
@@ -72,6 +83,8 @@ export default function WhsiwygBody({ content = '' }) {
         customHTMLRenderer={{
           htmlBlock: { iframe },
         }}
+        value = {value}
+        onChange={inputChange}
       />
     </div>
   );

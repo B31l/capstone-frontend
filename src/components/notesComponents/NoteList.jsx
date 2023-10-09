@@ -1,25 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-
-// 노트 아이디에 맞는 내용
-const readNote = (id) => {
-  axios.get(`http://localhost:8000/note/${id}`)
-  .then((Response) => {console.log(Response.data)})
-  .catch((Error) => {console.log(Error)})
-}
+import Note from '../../pages/Note';
+import { Link } from 'react-router-dom';
 
 
 // 내 노트 리스트를 보여주는 함수
 export default function NoteList() {
-  const [note, setNote] = useState([]);
+  const [notes, setNotes] = useState([]);
+
   useEffect(() => {
-    axios.get('http://localhost:8000/note').then((res) => setNote(res.data));
+    axios.get('http://localhost:8000/note').then((res) => setNotes(res.data));
   }, []);
+
+
   return (
     <div className="note-list">
       <ul>
-        {note.map((element) => (
-          <div key ={element.id} onClick={() => readNote(element.id)}>{element.title}</div>
+        {notes.map((element) => (
+          <li key={element.id}>
+            <Link to={`/note/${element.id}`}>{element.title}</Link>
+            </li>
         ))}
       </ul>
     </div>
