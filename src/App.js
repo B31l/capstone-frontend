@@ -9,6 +9,8 @@ import Home from './pages/Home';
 import HomeNoLogin from './pages/HomeNoLogin';
 import Sign from './pages/Sign'; // homenologin ? 
 import Notes from './pages/Notes';
+import Note from './pages/Note';
+import Notecreate from './pages/Notecreate';
 import My from './pages/My'; // profile ?
 import Groups from './pages/Groups/Groups';
 import Join from './pages/Groups/Join';
@@ -57,8 +59,10 @@ export default function App() {
           <Route path="/sign/google" element={<GoogleLogin />} />
           <Route path="/sign/kakao" element={<KakaoLogin />} />
           <Route path="/sign/naver" element={<NaverLogin />} />
+          <Route path="/notes" element={<Notes/>} />
+          <Route path="/note/:id" element={<Note/>}/>
 
-          <Route path="/notes" element={<Notes />} />
+          <Route path="/notecreate" element={<Notecreate />} />
           <Route path="/my" element={<My />} />
           <Route path="/join" element={<Join />} />
           <Route path="/groups" element={<Groups />} />

@@ -4,7 +4,7 @@ import axios from 'axios';
 
 import ProfileRight from '../components/profileComponents/ProfileRight';
 
-export default function Profile() {
+export default function Scheduler() {
   return (
     <div>
       <ProfileRight />
