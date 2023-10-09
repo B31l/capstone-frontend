@@ -31,7 +31,7 @@ export default function Header() {
                 Groups
               </Button>
             </Link>
-            <Link to="/calendar" className="nav-link">
+            <Link to="/scheduler" className="nav-link">
               <Button variant="text" startIcon={<CalendarMonthIcon />}>
                 Calendar
               </Button>

@@ -7,9 +7,9 @@ import HeaderNoLogin from './components/headerComponents/HeaderNoLogin'
 
 import Home from './pages/Home';
 import HomeNoLogin from './pages/HomeNoLogin';
-import Sign from './pages/Sign';
+import Sign from './pages/Sign'; // homenologin ? 
 import Notes from './pages/Notes';
-import My from './pages/My';
+import My from './pages/My'; // profile ?
 import Groups from './pages/Groups/Groups';
 import Join from './pages/Groups/Join';
 import Edit from './pages/Edit';
@@ -20,11 +20,12 @@ import GoogleLogin from './pages/login/GoogleLogin';
 import KakaoLogin from './pages/login/KakaoLogin';
 import NaverLogin from './pages/login/NaverLogin';
 import Profile from './pages/Profile';
+import Scheduler from './pages/Scheduler'
 
 import Auth from './Auth';
 
 export default function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   // 로그인 또는 로그아웃을 처리하는 함수
   const handleLogin = () => {
@@ -64,7 +65,9 @@ export default function App() {
           <Route path="/tools" element={<Tools />} />
           <Route path="/edit" element={<Edit />} />
 
-          <Route path="/:uid" element={<Profile />} />
+          <Route path="/Scheduler" element={<Scheduler />} />
+
+          <Route path="/u/:uid" element={<Home />} />
           <Route path="*" element={<NotFound />} />
 
           <Route path="/oauth/kakao/callback" element={<Auth />} />
