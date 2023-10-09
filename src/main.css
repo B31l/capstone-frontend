@@ -295,10 +295,11 @@ section {
 
 .note-wrapper {
   display: flex;
+  width: 100%;
   height: 100%;
 }
 .note-wrapper .note-list {
-  width: 20rem;
+  width: 100%;
   background: white;
   outline: 1px solid #dadde6;
   margin-right: 0.5rem;
