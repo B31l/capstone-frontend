@@ -1,10 +1,11 @@
-import React from 'react';
+import {React,useState} from 'react';
 import '../main.css';
 import Section from '../components/Section';
 import Divider from '@mui/material/Divider';
 
 
 export default function Home() {
+
   return (
     <>
       <div>

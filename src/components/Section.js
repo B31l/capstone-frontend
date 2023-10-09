@@ -62,16 +62,7 @@ const ImageButton = styled(ButtonBase)(({ theme }) => ({
   },
 }));
 
-// 사진 크기 정의
-// const ImageSrc = styled('span')({
-//   position: 'absolute',
-//   left: 0,
-//   right: 0,
-//   top: 0,
-//   bottom: 0,
-//   backgroundSize: 'cover',
-//   backgroundPosition: 'center 40%',
-// });
+
 
 // 글자 위치
 const Image = styled('span')(({ theme }) => ({

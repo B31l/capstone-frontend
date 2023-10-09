@@ -1,7 +1,12 @@
 import React from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useState } from 'react';
+import { BrowserRouter, Route, Routes} from 'react-router-dom';
 import Header from './components/headerComponents/Header';
+// 로그인 안된 경우 헤더
+import HeaderNoLogin from './components/headerComponents/HeaderNoLogin'
+
 import Home from './pages/Home';
+import HomeNoLogin from './pages/HomeNoLogin';
 import Sign from './pages/Sign';
 import Notes from './pages/Notes';
 import My from './pages/My';
@@ -19,12 +24,33 @@ import Profile from './pages/Profile';
 import Auth from './Auth';
 
 export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // 로그인 또는 로그아웃을 처리하는 함수
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+  };
   return (
     <BrowserRouter>
-      <Header />
+      {isLoggedIn ? (
+        <Header />
+      ) : (
+        <HeaderNoLogin />
+      )}
+      {/* <Header /> */}
       <div className="main">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" 
+          element={isLoggedIn ? (
+            <Home />
+            ) : (
+              <HomeNoLogin />
+            )} />
+          <Route path="/homenologin" element={<HomeNoLogin />} />
           <Route path="/sign" element={<Sign />} />
 
           <Route path="/sign/google" element={<GoogleLogin />} />

@@ -126,7 +126,7 @@ export default function HeaderSign({ username = false }) {
       ) : (
         <div style={{textAlign: 'center'}}>
           <Button variant="contained" size="large" sx={{ height: '2.5rem'}} onClick={modalOpen}>
-            로그인
+            카카오로 로그인
           </Button>
           <Modal
             open={open}
@@ -135,12 +135,12 @@ export default function HeaderSign({ username = false }) {
             aria-describedby="modal-modal-description">
             <Box sx={style}>
               <Typography id="modal-modal-title" variant="h6" component="h2" textAlign={"center"}>
-                소셜 계정으로 로그인
+                카카오로로 로그인
               </Typography>
               <Typography id="modal-modal-description" sx={{ mt: 2 }}></Typography>
-              <SocialButton social="google" />
+              {/* <SocialButton social="google" /> */}
               <SocialButton social="kakao" />
-              <SocialButton social="naver" />
+              {/* <SocialButton social="naver" /> */}
             </Box>
           </Modal>
         </div>

@@ -34,7 +34,7 @@ const social_map = {
   kakao: {
     title: {
       ko: '카카오',
-      en: 'Kakao',
+      en: 'Kakao로 로그인',
     },
     background: '#FFE600',
     path: [
@@ -62,7 +62,7 @@ export default function SocialButton({ social }) {
     kakao: `https://kauth.kakao.com/oauth/authorize?client_id=${REST_API_KEY}&redirect_uri=${REDIRECT_URI}&response_type=code`,
   };
   return (
-    <button className="social-button" style={{ background: social_map[social].background }}>
+    <button className="social-button" style={{ background: social_map[social].background}}>
       <Link className="social-button-link" to={URL[social]}>
         <svg width="24" height="24">
           {social_map[social].path.map((element) => (
