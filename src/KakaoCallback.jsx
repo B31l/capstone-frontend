@@ -56,9 +56,7 @@ export default function KakaoCallback() {
         )
         console.log('데이터 O >>> 로그인합니다.');
         authorize({
-          uid: foo.data.uid,
-          name: foo.data.name,
-          profile_image: foo.data.profile_image,
+          uid: foo.data.id,
         });
         window.location.href = `http://localhost:3000`;
       }
@@ -71,37 +69,12 @@ export default function KakaoCallback() {
             {headers: {"Content-Type": 'application/json'}}
           );
           authorize({
-            uid: foo.data.uid,
-            name: foo.data.name,
-            profile_image: foo.data.profile_image,
+            uid: foo.data.id,
           });
           window.location.href = `http://localhost:3000`;
         }
       }
 
-      
-
-
-
-      // if (foo.data) {
-      //   console.log('데이터 O >>> 로그인합니다.');
-      // } else {
-      //   console.log('데이터 X >>> 회원가입합니다.');
-
-        
-      //   foo = await axios.post(
-      //     "http://localhost:8000/user/signup",
-      //     JSON.stringify(sign_up_form),
-      //     {headers: {"Content-Type": 'application/json'}}
-      //   );
-      // }
-
-      // authorize({
-      //   uid: foo.data.uid,
-      //   name: foo.data.name,
-      //   profile_image: foo.data.profile_image,
-      // });
-      // window.location.href = `http://localhost:3000`;
     } catch (err) {
       console.error(err);
     }

@@ -6,9 +6,7 @@ import Section from '../components/Section';
 import Divider from '@mui/material/Divider';
 import { Button } from '@mui/material';
 
-
 export default function Home() {
-  let { name, uid, info } = useParams();
   return (
     <>
       <div style={{textAlign:"center"}}>
@@ -22,11 +20,11 @@ export default function Home() {
       </div>
 
       <div style={{textAlign:"end"}}>
-      <Button style={{width:'50px', height:'50px'}}>
-        <h4>편집</h4>
-      </Button>
+        <Button style={{width:'50px', height:'50px'}}>
+          <h4>편집</h4>
+        </Button>
       </div>
-      <ProfileLeft name={name} uid={uid} info={info} />
+      <ProfileLeft />
       
       {/* <Divider variant="middle" style={{marginTop:'30px'}}/>
       <Section /> */}

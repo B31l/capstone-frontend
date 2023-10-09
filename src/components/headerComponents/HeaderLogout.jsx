@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import Logout from '@mui/icons-material/Logout';
 import Settings from '@mui/icons-material/Settings';
 import SocialButton from '../signComponents/SocialButton';
+import useAuthActions from '../../hooks/useAuthAction';
 
 const style = {
   position: 'absolute',
@@ -32,9 +33,9 @@ const style = {
 };
 
 export default function HeaderLogout() {
-
+  const { logout } = useAuthActions();
   return (
-    <div style={{textAlign: 'center'}}>
+    <div onClick={logout} style={{textAlign: 'center'}}>
       <Button 
         variant="contained" 
         size="large" 
