@@ -2,15 +2,16 @@ import React, { useEffect, useState } from 'react';
 import '../main.css';
 import NoteList from '../components/notesComponents/NoteList';
 import axios from 'axios';
+import useUser from '../hooks/useUser';
 
 import AddIcon from '@mui/icons-material/Add';
 
 import { Button } from '@mui/material';
-import { useParams } from 'react-router-dom';
 
 export default function Notes() {
   // const last_updated = '2023-05-08 16:08:03';
-  const {writer_id} = useParams();
+  const user = useUser();
+  const writer_id = user.uid;
 
 
   const openNewWindow = () => {

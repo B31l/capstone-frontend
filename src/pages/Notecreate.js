@@ -8,12 +8,14 @@ import WhsiwygBody from '../components/notesComponents/WhsiwygBody';
 import WhsiwygMenu from '../components/notesComponents/WhsiwygMenu';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
-
+import useUser from '../hooks/useUser'
 import { Button } from '@mui/material';
 
 export default function Notecreate() {
   // const last_updated = '2023-05-08 16:08:03';
-  const writer_id = useParams();
+  const user = useUser();
+  const writer_id = user.uid;
+
   const [isSaved, setIsSaved] = useState(false);
 
   const [title, setTitle] = useState(''); 
