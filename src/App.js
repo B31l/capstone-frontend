@@ -7,6 +7,7 @@ import HeaderNoLogin from './components/headerComponents/HeaderNoLogin'
 
 import Home from './pages/Home';
 import HomeNoLogin from './pages/HomeNoLogin';
+import User from './pages/User';
 import Sign from './pages/Sign'; // homenologin ? 
 import Notes from './pages/Notes';
 import Note from './pages/Note';
@@ -74,7 +75,7 @@ export default function App() {
 
           <Route path="/Scheduler" element={<Scheduler />} />
 
-          <Route path="/u/:uid" element={<Home />} />
+          <Route path="/u/:uid" element={<User />} />
           <Route path="*" element={<NotFound />} />
 
           <Route path="/oauth/kakao/callback" element={<KakaoCallback />} />

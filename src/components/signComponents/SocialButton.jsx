@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '@mui/material';
 
 const social_map = {
   google: {
@@ -62,16 +63,11 @@ export default function SocialButton({ social }) {
     kakao: `https://kauth.kakao.com/oauth/authorize?client_id=${REST_API_KEY}&redirect_uri=${REDIRECT_URI}&response_type=code`,
   };
   return (
-    <button className="social-button" style={{ background: social_map[social].background}}>
+    <Button style={{background:'#F7E600', width:'300px', height:'50px'}}>
       <Link className="social-button-link" to={URL[social]}>
-        <svg width="24" height="24">
-          {social_map[social].path.map((element) => (
-            <path d={element[0]} fill={element[1]} />
-          ))}
-        </svg>
-        <span>{social_map[social].title.en}</span>
+       <h4 style={{color:'#3A1D1D'}}>카카오로 시작하기</h4>
       </Link>
-    </button>
+    </Button>
   );
 }
 
