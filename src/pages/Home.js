@@ -1,14 +1,95 @@
-import {React,useState} from 'react';
-import { useParams } from 'react-router-dom';
+import {React, useState} from 'react';
+import { useParams, Link } from 'react-router-dom';
 import ProfileLeft from '../components/profileComponents/ProfileLeft';
 import '../main.css';
-import Section from '../components/Section';
-import Divider from '@mui/material/Divider';
-import { Button } from '@mui/material';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+import { Button, Box, Typography, Modal, TextField } from '@mui/material';
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 350,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  p: 4,
+  borderRadius: 1,
+  textAlign: 'center'
+};
+
 
 export default function Home() {
+  const [roomName, setRoomName] = useState('');
+  const [roomDescription, setRoomDescription] = useState('');
+  const [open, setOpen] = useState(false);
+  const modalOpen = () => setOpen(true);
+  const modalClose = () => setOpen(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleSave = () => {
+    // 채팅방 소개가 비어 있는 경우
+    if (!roomDescription) {
+      setRoomDescription(`${roomName}`);
+    }
+    
+    if(!roomName) {
+      setErrorMessage('채팅방 이름을 입력하세요.');
+    }else {
+      setErrorMessage('');
+    }
+  };
   return (
     <>
+      <div style={{textAlign:"end"}} >
+        <Button style={{height:'40px'}} size='large' startIcon={<AddCircleIcon /> } onClick={() => modalOpen()}>
+          <h3>ADD GROUP</h3>
+        </Button>
+        <Modal
+              open={open}
+              onClose={modalClose}
+              aria-labelledby="modal-modal-title"
+              aria-describedby="modal-modal-description">
+              <Box sx={style}>
+                <Typography id="modal-modal-title" variant="h6" component="h2" textAlign={"center"}>
+                  그룹 생성
+                </Typography>
+                <Typography id="modal-modal-description" sx={{ mt: 2, color:'red' }}>{errorMessage}</Typography>
+                <Box sx={{alignItems: 'flex-end', m:1 }}>
+                  <KeyboardArrowRightIcon sx={{ color: 'action.active', mr: 1, my: -3.5, fontSize: '30px'}} />
+                  <TextField
+                  // id="input-with-sx" 
+                  label="채팅방 이름"
+                  variant='standard'
+                  value={roomName}
+                  onChange={(e) => setRoomName(e.target.value)}
+                />
+                </Box>
+                <Box sx={{alignItems: 'flex-end', m:1 }}>
+                  
+                  <KeyboardArrowRightIcon sx={{ color: '#F2F2F2', mr: 1, my: -3.5, fontSize: '30px'}} />
+                  <TextField
+                  // id="input-with-sx" 
+                  label="채팅방 소개"
+                  variant='standard'
+                  value={roomDescription}
+                  onChange={(e) => setRoomDescription(e.target.value)}
+                />
+                </Box>
+                <Box sx={{ '& button': { m: 2 } }}>
+                <Link
+                  // 페이지간 이동
+                  onClick={(e) => (!roomName ? e.preventDefault() : null)}
+                  to={`/g/${roomName}`}>
+                  <Button variant="contained"  size="large" onClick={handleSave}>
+                    ENTER
+                  </Button>
+                </Link>
+                </Box>
+              </Box>
+        </Modal>
+      </div>
       <div style={{textAlign:"center"}}>
           <h1>더 쉬운 노트정리, 더 편한 학습</h1>
           <h4> 

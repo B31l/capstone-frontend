@@ -22,14 +22,14 @@ function Join() {
     }}>
       
       <div>
-      <Box sx={{alignItems: 'flex-end', m:1 }}>
+      {/* <Box sx={{alignItems: 'flex-end', m:1 }}>
         <AccountCircle sx={{ color: 'action.active', mr: 1, my: -3.5, fontSize: '30px' }} />
         <TextField 
           id="input-with-sx" 
           label="이름" 
           variant="standard"
           onChange={(event)=>setName(event.target.value)} />
-      </Box>
+      </Box> */}
       <Box sx={{alignItems: 'flex-end', m:1 }}>
         <SupervisedUserCircleIcon sx={{ color: 'action.active', mr: 1, my: -3.5, fontSize: '30px'}} />
         <TextField 
@@ -42,7 +42,7 @@ function Join() {
         <Link
           // 페이지간 이동
           onClick={(e) => (!name || !room ? e.preventDefault() : null)}
-          to={`/groups?name=${name}&room=${room}`}
+          to={`/g/${room}`}
         >
           <Button variant="contained" color="success" size="large">
             ENTER
