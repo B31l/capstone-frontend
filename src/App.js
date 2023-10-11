@@ -18,6 +18,8 @@ import Edit from './pages/Edit';
 import Tools from './pages/Tools';
 import NotFound from './pages/NotFound';
 
+import GroupCarousel from './components/groupsComponents/GroupsCarousel'
+
 import GoogleLogin from './pages/login/GoogleLogin';
 import KakaoLogin from './pages/login/KakaoLogin';
 import NaverLogin from './pages/login/NaverLogin';
@@ -44,6 +46,7 @@ export default function App() {
       )}
       <div className="main">
         <Routes>
+
           
           <Route path="/" 
           element={user ? (
@@ -63,6 +66,8 @@ export default function App() {
           <Route path="/notecreate" element={<Notecreate />} />
           <Route path="/my" element={<My />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/g/:gid" element={<Groups />} />
+          <Route path="/group" element={<GroupCarousel />} />
           <Route path="/groups" element={<Groups />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/edit" element={<Edit />} />

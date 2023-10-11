@@ -5,7 +5,7 @@ import InfoBar from './InfoBar';
 import Input from './Input';
 import Messages from './Messages';
 import TextContainer from './TextContainer';
-import { Box } from '@mui/material';
+import { Box, Button } from '@mui/material';
 
 
 export default function Groups({room}) {
@@ -27,6 +27,8 @@ export default function Groups({room}) {
 
     return () => ws.close();
   }, [clientId]);
+
+  
 
   // // roomData 이벤트 리스너를 등록
   // React.useEffect(() => {
@@ -50,18 +52,18 @@ export default function Groups({room}) {
 
   return (
     <div style={{width:'100%', height:'80%'}}>
-      <h1>Chat</h1>
+      <h1>{room}</h1>
       <h2>your client id: {clientId} </h2>
-    <div className="chat-outerContainer">
-      <div className="Container">
-        <InfoBar room={room}/>
-        <Messages messages={messages} name={clientId} />
-        <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
+      <div className="chat-outerContainer">
+        <div className="Container">
+          <InfoBar room={room}/>
+          <Messages messages={messages} name={clientId} />
+          <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
+        </div>
+        <Box sx={{height:'100%', width:'30%', background:'#F5F5F5', borderRadius:'0 4px 4px 0'}}>
+          <TextContainer users={users} />
+        </Box>
       </div>
-      <Box sx={{height:'100%', width:'30%', background:'#F5F5F5', borderRadius:'0 4px 4px 0'}}>
-        <TextContainer users={users} />
-      </Box>
-    </div>
     </div>
   );
 }

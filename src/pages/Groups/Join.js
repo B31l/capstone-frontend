@@ -41,7 +41,7 @@ function Join() {
       <Box sx={{ '& button': { m: 2 } }}>
         <Link
           // 페이지간 이동
-          onClick={(e) => (!name || !room ? e.preventDefault() : null)}
+          onClick={(e) => (!room ? e.preventDefault() : null)}
           to={`/g/${room}`}
         >
           <Button variant="contained" color="success" size="large">
