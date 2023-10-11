@@ -73,7 +73,7 @@ export default function ProfileLeft() {
   return (
     <Card sx={{ width: "100%", maxHeight: "50%", marginRight: '16px' , display:'flex'}}>
       <CardMedia
-        sx={{height:240, width:240, margin:"5px", borderRadius: "25%"}}
+        sx={{height:195, width:240, margin:"5px"}}
         image={data?.photo_url}
         title="green iguana"
       />
