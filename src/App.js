@@ -66,9 +66,9 @@ export default function App() {
           <Route path="/notecreate" element={<Notecreate />} />
           <Route path="/my" element={<My />} />
           <Route path="/join" element={<Join />} />
-          <Route path="/g/:gid" element={<Groups />} />
+          <Route path="/g/:groupid" element={<Groups />} />
           <Route path="/group" element={<GroupCarousel />} />
-          <Route path="/groups" element={<Groups />} />
+          {/* <Route path="/groups" element={<Groups />} /> */}
           <Route path="/tools" element={<Tools />} />
           <Route path="/edit" element={<Edit />} />
 

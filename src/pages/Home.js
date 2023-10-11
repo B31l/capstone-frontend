@@ -5,6 +5,8 @@ import '../main.css';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import { Button, Box, Typography, Modal, TextField } from '@mui/material';
+import useUser from '../hooks/useUser'
+import axios from 'axios';
 
 const style = {
   position: 'absolute',
@@ -28,8 +30,22 @@ export default function Home() {
   const modalClose = () => setOpen(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSave = () => {
-    // 채팅방 소개가 비어 있는 경우
+  const creator_id = useUser().uid;
+
+  const createGroups = () => {
+    const GroupData = {
+        title : roomName,
+        info : roomDescription
+    };
+
+    axios.post(`http://localhost:8000/group/new?creator_id=${creator_id}`, GroupData)
+    .then((res) => {
+        console.log(res.data)
+    })
+    .catch((error) => {
+        console.error('그룹 생성 중 오류가 발생했습니다 : ', error);
+    });
+
     if (!roomDescription) {
       setRoomDescription(`${roomName}`);
     }
@@ -39,7 +55,9 @@ export default function Home() {
     }else {
       setErrorMessage('');
     }
-  };
+  }
+
+
   return (
     <>
       <div style={{textAlign:"end"}} >
@@ -82,7 +100,7 @@ export default function Home() {
                   // 페이지간 이동
                   onClick={(e) => (!roomName ? e.preventDefault() : null)}
                   to={`/g/${roomName}`}>
-                  <Button variant="contained"  size="large" onClick={handleSave}>
+                  <Button variant="contained"  size="large" onClick={createGroups}>
                     ENTER
                   </Button>
                 </Link>

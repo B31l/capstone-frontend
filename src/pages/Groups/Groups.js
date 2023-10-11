@@ -6,15 +6,29 @@ import Input from './Input';
 import Messages from './Messages';
 import TextContainer from './TextContainer';
 import { Box, Button } from '@mui/material';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useParams } from 'react-router-dom';
 
 
-export default function Groups({room}) {
+export default function Groups() {
   const [clientId] = React.useState(Math.floor(new Date().getTime() / 1000));
   const [websckt, setWebsckt] = React.useState();
   const [message, setMessage] = React.useState('');
   const [messages, setMessages] = React.useState([]);
   const [users, setUsers] = React.useState([])
-  React.useEffect(() => {
+  const [readGroup, setReadGroup] = useState({});
+
+  const { groupid } = useParams();
+
+  useEffect(() => {
+    axios.get(`http://localhost:8000/group/${groupid}`).then((res) => 
+    {setReadGroup(res.data);
+    });
+  }, [groupid]);
+
+
+  useEffect(() => {
     const url = `ws://localhost:8000/ws/${clientId}`;
     const ws = new WebSocket(url);
     ws.onmessage = function (e) {
@@ -27,6 +41,7 @@ export default function Groups({room}) {
 
     return () => ws.close();
   }, [clientId]);
+
 
   
 
@@ -52,11 +67,11 @@ export default function Groups({room}) {
 
   return (
     <div style={{width:'100%', height:'80%'}}>
-      <h1>{room}</h1>
+      <h1>{readGroup.title}</h1>
       <h2>your client id: {clientId} </h2>
       <div className="chat-outerContainer">
         <div className="Container">
-          <InfoBar room={room}/>
+          <InfoBar room={readGroup.title}/>
           <Messages messages={messages} name={clientId} />
           <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
         </div>

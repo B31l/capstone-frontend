@@ -1,9 +1,10 @@
-import React,{useState} from 'react';
+import React,{useState, useEffect} from 'react';
 import '../../main.css';
 import { Button,IconButton, Box, Modal, Tooltip } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import ModeCommentIcon from '@mui/icons-material/ModeComment';
-
+import axios from 'axios';
+import useUser from '../../hooks/useUser';
 // import useParticipant from '../../hooks/useParticipant'
 // import useCreator from '../../hooks/useCreator'
 
@@ -20,7 +21,7 @@ const style = {
   borderRadius: 1,
   textAlign: 'center'
 };
-export default function GroupCarouselItem() {
+export default function GroupCarouselItem({group}) {
   const [open, setOpen] = useState(false);
   const modalOpen = () => setOpen(true);
   const modalClose = () => setOpen(false);
@@ -28,10 +29,26 @@ export default function GroupCarouselItem() {
   // const participant = useParticipant()
   // const creator = useParticipant()
   const participant= true;
-  const creator = true
+  
+  const [isCreator, setCreator] = useState('');
+  
 
+  const user = useUser().uid; 
+
+  const creator = user == isCreator;
 
   const [showIcon, setShowIcon] = useState(false);
+  const [chatRoomName, setChatRoomName] = useState('채팅방 이름'); 
+  
+  
+
+  useEffect(() => {
+    if (group) {
+        setChatRoomName(group.title); 
+        setCreator(group.creator_id);
+    }
+}, [group]);
+
 
   const handleMouseEnter = () => {
     setShowIcon(true);
@@ -40,6 +57,23 @@ export default function GroupCarouselItem() {
   const handleMouseLeave = () => {
     setShowIcon(false);
   };
+
+
+  // 그룹 삭제
+  const deleteGroup = () => {
+    if (creator) {
+        axios.delete(`http://localhost:8000/group/delete/${group.id}`)    
+        .then((res) => {
+            window.location.href = '/group';
+        }).catch((error) => {
+          console.error('그룹 삭제 중 오류가 발생했습니다:', error);
+        });
+      } else {
+        console.log("생성자가 아닙니다. 그룹을 삭제할 수 없습니다.");
+      }
+    };
+
+
   return (
     <div className="groups-carousel-item">
       <Button className="groups-carousel-item"
@@ -63,18 +97,18 @@ export default function GroupCarouselItem() {
                       탈퇴하기
                     </Button>
                     <Tooltip title="채팅방 생성자만 가능합니다.">
-                    <Button variant="contained"  size="large" disabled={!creator} style={!participant ? { pointerEvents: 'none', width: '200px' } : { width: '200px' }}>
+                    <Button variant="contained"  size="large" disabled={!creator} style={!participant ? { pointerEvents: 'none', width: '200px' } : { width: '200px' }} onClick={deleteGroup}>
                       삭제하기
                     </Button>
                     </Tooltip>
                 </Box>
           </Modal>
           <Tooltip title="채팅방 참여자만 가능합니다.">
-          <IconButton href='/' disabled={!participant} style={!participant ? { pointerEvents: 'none' } : {}}><ModeCommentIcon sx={{fontSize:'30px'}} /></IconButton>
+          <IconButton href={`/g/${group.id}`}  disabled={!participant} style={!participant ? { pointerEvents: 'none' } : {}}><ModeCommentIcon sx={{fontSize:'30px'}} /></IconButton>
           </Tooltip>
         </Box>
         ) : (
-          <h4>채팅방 이름</h4>
+          <h4>{chatRoomName}</h4>
         )}
       </Button>
     </div>
