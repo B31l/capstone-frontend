@@ -34,6 +34,7 @@ export default function Notecreate() {
     axios.post(`http://localhost:8000/note/new?writer_id=${writer_id}`, noteData)
       .then((res) => {
         setIsSaved(true); 
+        window.opener.location.reload(); 
       })
       .catch((error) => {
         console.error('노트 생성 중 오류가 발생했습니다:', error);

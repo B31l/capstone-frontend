@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import '../main.css';
-import NoteBody from '../components/notesComponents/NoteBody';
+// import NoteBody from '../components/notesComponents/NoteBody';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline';
 import axios from 'axios';
@@ -36,7 +36,7 @@ export default function Note() {
 
 
   const deleteNote = () => {
-    if (writer_id == isWriter) {
+    if (writer_id === isWriter) {
       axios.delete(`http://localhost:8000/note/delete/${id}`).then((res) => {
         setIsDeleted(true); 
       }).catch((error) => {
@@ -57,10 +57,11 @@ export default function Note() {
       const updateData = {
         title : newtitle,
         body: newbody,
+        dir: '/home/update/',
         last_updated_date: new Date().toISOString()
       };
     
-      if (writer_id == isWriter) {
+      if (writer_id === isWriter) {
         axios.put(`http://localhost:8000/note/edit/${id}`, updateData)
           .then((res) => {
             console.log('노트가 성공적으로 업데이트되었습니다:', res.data);

@@ -71,7 +71,7 @@ export default function Groups() {
       <h2>your client id: {clientId} </h2>
       <div className="chat-outerContainer">
         <div className="Container">
-          <InfoBar room={readGroup.title}/>
+          <InfoBar room={readGroup.info}/>
           <Messages messages={messages} name={clientId} />
           <Input message={message} setMessage={setMessage} sendMessage={sendMessage} />
         </div>

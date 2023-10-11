@@ -1,5 +1,5 @@
 import {React, useState} from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import ProfileLeft from '../components/profileComponents/ProfileLeft';
 import '../main.css';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
@@ -41,20 +41,13 @@ export default function Home() {
     axios.post(`http://localhost:8000/group/new?creator_id=${creator_id}`, GroupData)
     .then((res) => {
         console.log(res.data)
+        window.location.href = `/g/${res.data.id}`;
     })
     .catch((error) => {
         console.error('그룹 생성 중 오류가 발생했습니다 : ', error);
     });
 
-    if (!roomDescription) {
-      setRoomDescription(`${roomName}`);
-    }
-    
-    if(!roomName) {
-      setErrorMessage('채팅방 이름을 입력하세요.');
-    }else {
-      setErrorMessage('');
-    }
+
   }
 
 
@@ -98,9 +91,18 @@ export default function Home() {
                 <Box sx={{ '& button': { m: 2 } }}>
                 <Link
                   // 페이지간 이동
-                  onClick={(e) => (!roomName ? e.preventDefault() : null)}
-                  to={`/g/${roomName}`}>
-                  <Button variant="contained"  size="large" onClick={createGroups}>
+                  onClick={(e) => {
+                    if (!roomName) {
+                      setErrorMessage('채팅방 이름을 입력하세요.');
+                      e.preventDefault();
+                    } else if (!roomDescription) {
+                      setRoomDescription(`${roomName}`);
+                    } else {
+                      createGroups();
+                    }
+                  }}
+                >
+                  <Button variant="contained"  size="large" >
                     ENTER
                   </Button>
                 </Link>
