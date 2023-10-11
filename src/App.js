@@ -55,6 +55,7 @@ export default function App() {
             ) : (
               <HomeNoLogin />
             )} />
+          
           <Route path="/homenologin" element={<HomeNoLogin />} />
           <Route path="/sign" element={<Sign />} />
 
