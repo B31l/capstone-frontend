@@ -16,16 +16,16 @@ export default function Tools() {
     <div>
       <p></p>
 
-      <Goal></Goal>
+      {/* <Goal></Goal> */}
       <div className="myLists">
         {/* <StudyGroup groups={userGroups} a href></StudyGroup> */}
         {/* <Todolist></Todolist> */}
         <Cal></Cal>
       </div>
-      <p></p>
-      <Schedule></Schedule>
-      <StudyTime studyTime={userStudyTime}></StudyTime>
-      <button onClick={MoveToEdit}>수정</button>
+      {/* <p></p> */}
+      {/* <Schedule></Schedule> */}
+      {/* <StudyTime studyTime={userStudyTime}></StudyTime> */}
+      {/* <button onClick={MoveToEdit}>수정</button> */}
     </div>
   );
 }
