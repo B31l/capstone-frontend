@@ -23,7 +23,6 @@ export default function Note() {
   const [isWriter, setIsWriter] = useState('');
   const user = useUser();
   const writer_id = user.uid;
-
   
   useEffect(() => {
     axios.get(`http://localhost:8000/note/${id}`).then((res) => 
@@ -93,7 +92,9 @@ export default function Note() {
       </div>
       <div className="whsiwyg-wrapper">
        <WhsiwygTitle value={newtitle} onChange={setNewtitle} />
+        {/* <WhsiwygBody value={newbody} onChange={setNewBody} /> */}
         <WhsiwygBody value={newbody} onChange={setNewBody} />
+
         <WhsiwygMenu last_updated={readNote.last_updated_date} />
 
       </div>

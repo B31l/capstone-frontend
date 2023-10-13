@@ -35,9 +35,17 @@ export default function WhsiwygBody({value, onChange}) {
 
   const inputChange = () => {
     const instance = editorRef.current.getInstance();
-    const value = instance.getMarkdown();
-    onChange(DOMPurify.sanitize(value));
+    const inputValue = instance.getMarkdown();
+    onChange(DOMPurify.sanitize(inputValue));
   };
+
+  React.useEffect(() => {
+    if (editorRef.current) {
+      const instance = editorRef.current.getInstance();
+      instance.setMarkdown(value);
+    }
+  }, [value]);
+
 
 
   const myCustomEl = document.createElement('span');
@@ -52,6 +60,7 @@ export default function WhsiwygBody({value, onChange}) {
       <Editor
         //code블럭 입력이 되지 않아 일단 주석처리 해뒀습니다.
         // placeholder={content || '노트의 내용을 입력하세요'}
+        initialValue=''
         previewStyle="vertical"
         height="100%"
         initialEditType="markdown"
@@ -83,7 +92,7 @@ export default function WhsiwygBody({value, onChange}) {
         customHTMLRenderer={{
           htmlBlock: { iframe },
         }}
-        value = {value}
+        // value = {initialValue||value}
         onChange={inputChange}
       />
     </div>
