@@ -20,7 +20,7 @@ export default function Header() {
             <img src={logo} alt="logo"/>
           </Link>
 
-          <ButtonGroup variant="text" style={{border: "none"}}>
+          <ButtonGroup variant="text" >
             <Link to="/notes" className="nav-link">
               <Button variant="text" startIcon={<DescriptionIcon />}>
                 Notes
