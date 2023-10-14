@@ -1,9 +1,7 @@
-import {React,useState} from 'react';
+import * as React from 'react';
 import '../main.css';
-import Section from '../components/Section';
-import SectionNoLogin from '../components/SectionNoLogin'
 import Divider from '@mui/material/Divider';
-
+import SocialButton from '../components/signComponents/SocialButton';
 
 export default function HomeNoLogin() {
   return (
@@ -20,8 +18,9 @@ export default function HomeNoLogin() {
         </div>
       </div>
       <Divider variant="middle" />
-      <SectionNoLogin />
-      
+      <section style={{textAlign:'center'}}>
+        <SocialButton social="kakao" />
+      </section>
     </>
   );
 }

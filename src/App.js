@@ -21,9 +21,6 @@ import NotFound from './pages/NotFound';
 
 import GroupCarousel from './components/groupsComponents/GroupsCarousel'
 
-import GoogleLogin from './pages/login/GoogleLogin';
-import KakaoLogin from './pages/login/KakaoLogin';
-import NaverLogin from './pages/login/NaverLogin';
 import Profile from './pages/Profile';
 import Scheduler from './pages/Scheduler'
 
@@ -47,28 +44,14 @@ export default function App() {
       )}
       <div className="main">
         <Routes>
-
-          
-          <Route path="/" 
-          element={user ? (
-            <Home />
-            ) : (
-              <HomeNoLogin />
-            )} />
-          
-          <Route path="/homenologin" element={<HomeNoLogin />} />
+          <Route path="/" element={user ? (<Home />) : (<HomeNoLogin />)} />
           <Route path="/sign" element={<Sign />} />
-
-          <Route path="/sign/google" element={<GoogleLogin />} />
-          <Route path="/sign/kakao" element={<KakaoLogin />} />
-          <Route path="/sign/naver" element={<NaverLogin />} />
           <Route path="/notes" element={<Notes/>} />
-          <Route path="/note/:id" element={<Note/>}/>
-
           <Route path="/notecreate" element={<Notecreate />} />
+          
           <Route path="/my" element={<My />} />
           <Route path="/join" element={<Join />} />
-          <Route path="/g/:groupid" element={<Groups />} />
+
           <Route path="/group" element={<GroupCarousel />} />
           {/* <Route path="/groups" element={<Groups />} /> */}
           <Route path="/tools" element={<Tools />} />
@@ -77,6 +60,9 @@ export default function App() {
           <Route path="/Scheduler" element={<Scheduler />} />
 
           <Route path="/u/:uid" element={<User />} />
+          <Route path="/note/:id" element={<Note/>}/>
+          <Route path="/g/:groupid" element={<Groups />} />
+
           <Route path="*" element={<NotFound />} />
 
           <Route path="/oauth/kakao/callback" element={<KakaoCallback />} />

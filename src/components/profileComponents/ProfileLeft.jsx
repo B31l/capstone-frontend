@@ -59,7 +59,6 @@ export default function ProfileLeft() {
         JSON.stringify(form),
         {headers: {"Content-Type": 'application/json'}}
       );
-      console.log('성공이다냥', res)
       window.location.href = `http://localhost:3000`;
     } catch (err) {
       console.error(err)

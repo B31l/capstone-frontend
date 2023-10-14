@@ -5,7 +5,7 @@ import InfoBar from './InfoBar';
 import Input from './Input';
 import Messages from './Messages';
 import TextContainer from './TextContainer';
-import { Box, Button } from '@mui/material';
+import { Box } from '@mui/material';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';

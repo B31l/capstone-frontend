@@ -1,7 +1,10 @@
 .groups-carousel {
     display: flex;
-    height: 8em;
-    padding: 0.5rem 0;
+    padding: 0.5rem;
+    overflow-x: scroll;
+    &::-webkit-scrollbar {
+        display: none;
+    }
     .groups-carousel-item {
         width: 14rem;
         height: 8rem;
