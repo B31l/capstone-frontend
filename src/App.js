@@ -1,5 +1,5 @@
 import React from 'react';
-import { useState } from 'react';
+
 import { BrowserRouter, Route, Routes} from 'react-router-dom';
 import Header from './components/headerComponents/Header';
 // 로그인 안된 경우 헤더
@@ -8,23 +8,17 @@ import HeaderNoLogin from './components/headerComponents/HeaderNoLogin'
 import Home from './pages/Home';
 import HomeNoLogin from './pages/HomeNoLogin';
 import User from './pages/User';
-import Sign from './pages/Sign'; // homenologin ? 
 import Notes from './pages/Notes';
 import Note from './pages/Note';
 import Notecreate from './pages/Notecreate';
-import My from './pages/My'; // profile ?
 import Groups from './pages/Groups/Groups';
 import Join from './pages/Groups/Join';
-import Edit from './pages/Edit';
 import Tools from './pages/Tools';
 import NotFound from './pages/NotFound';
 
 import GroupCarousel from './components/groupsComponents/GroupsCarousel'
-
-import Profile from './pages/Profile';
 import Scheduler from './pages/Scheduler'
 
-import Auth from './Auth';
 import KakaoCallback from './KakaoCallback';
 
 
@@ -45,27 +39,27 @@ export default function App() {
       <div className="main">
         <Routes>
           <Route path="/" element={user ? (<Home />) : (<HomeNoLogin />)} />
-          <Route path="/sign" element={<Sign />} />
+          <Route path="/oauth/kakao/callback" element={<KakaoCallback />} />
           <Route path="/notes" element={<Notes/>} />
           <Route path="/notecreate" element={<Notecreate />} />
-          
-          <Route path="/my" element={<My />} />
-          <Route path="/join" element={<Join />} />
+
 
           <Route path="/group" element={<GroupCarousel />} />
-          {/* <Route path="/groups" element={<Groups />} /> */}
-          <Route path="/tools" element={<Tools />} />
-          <Route path="/edit" element={<Edit />} />
-
           <Route path="/Scheduler" element={<Scheduler />} />
 
+
+          {/* 아래는 안 쓰는 기능들 */}
+          <Route path="/tools" element={<Tools />} />
+          <Route path="/join" element={<Join />} />
+
+          {/* 아래는 동적 라우팅 */}
           <Route path="/u/:uid" element={<User />} />
-          <Route path="/note/:id" element={<Note/>}/>
+          <Route path="/note/:nid" element={<Note/>}/>
           <Route path="/g/:groupid" element={<Groups />} />
 
+          {/* 404 Error */}
           <Route path="*" element={<NotFound />} />
 
-          <Route path="/oauth/kakao/callback" element={<KakaoCallback />} />
         </Routes>
       </div>
     </BrowserRouter>
