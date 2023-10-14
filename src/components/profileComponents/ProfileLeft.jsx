@@ -1,12 +1,14 @@
 import * as React from 'react';
 import '../../main.css';
-import { Button, Card, CardContent, CardMedia, Typography } from '@mui/material';
+import { Card, CardContent, CardMedia, Typography } from '@mui/material';
+import GroupCarouselItem from '../groupsComponents/GroupsCarouselItem';
 import axios from 'axios';
 import useUser from '../../hooks/useUser';
 
 export default function ProfileLeft() {
   const user = useUser();
   const [data, setData] = React.useState();
+  const [part, setPart] = React.useState();
 
   const [name, setName] = React.useState();
   const [info, setInfo] = React.useState();
@@ -41,6 +43,8 @@ export default function ProfileLeft() {
       const uid = user.uid;
       const res = await axios.get(`http://localhost:8000/user/${uid}`)
       setData(res.data)
+      const res_participation = await axios.get(`http://localhost:8000/user/participation/${uid}`)
+      setPart(res_participation.data)
     } catch (err) {
       console.error(err)
     }
@@ -70,6 +74,7 @@ export default function ProfileLeft() {
   }, []);
 
   return (
+    <>
     <Card sx={{ width: "100%", maxHeight: "50%", marginRight: '16px' , display:'flex'}}>
       <CardMedia
         sx={{height:195, width:240, margin:"5px"}}
@@ -137,5 +142,16 @@ export default function ProfileLeft() {
      
       </CardContent>
     </Card>
+    <p></p>
+    <Card>
+      <h3 style={{marginLeft: 8}}>가입한 스터디 그룹</h3>
+      <div className="groups-carousel">
+        {part?.map((group) => (
+            <GroupCarouselItem key={group.id} group={group} />
+        ))}
+      </div>
+    </Card>
+    </>
   );
 }
+

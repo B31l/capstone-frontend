@@ -20,17 +20,18 @@ export default function Header() {
             <img src={logo} alt="logo"/>
           </Link>
 
-          <ButtonGroup variant="text">
+          <ButtonGroup variant="text" style={{border: "none"}}>
             <Link to="/notes" className="nav-link">
               <Button variant="text" startIcon={<DescriptionIcon />}>
                 Notes
               </Button>
             </Link>
-            <Link to="/group" className="nav-link">
+            {/* 그룹 빼기 */}
+            {/* <Link to="/group" className="nav-link">
               <Button variant="text" startIcon={<WorkspacesIcon />}>
                 Groups
               </Button>
-            </Link>
+            </Link> */}
             <Link to="/scheduler" className="nav-link">
               <Button variant="text" startIcon={<CalendarMonthIcon />}>
                 Calendar
