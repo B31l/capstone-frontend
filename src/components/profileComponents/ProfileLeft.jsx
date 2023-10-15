@@ -1,6 +1,6 @@
 import * as React from 'react';
 import '../../main.css';
-import { Card, CardContent, CardMedia, Typography } from '@mui/material';
+import { Card, CardContent, CardMedia, Typography, TextField, Button } from '@mui/material';
 import GroupCarouselItem from '../groupsComponents/GroupsCarouselItem';
 import axios from 'axios';
 import useUser from '../../hooks/useUser';
@@ -97,8 +97,19 @@ export default function ProfileLeft() {
           </div>
           <div style={{display: (isToggle.nameInput ? "block" : "none")}}>
             <form onSubmit={onNameSubmitHandler}>
-              <input id="name" type="text" placeholder={data?.name} value={name} onChange={onNameHandler}/>
-              <button type="submit">확인</button>
+              <TextField
+                id='name'
+                // required
+                label="이름"
+                placeholder={data?.name}
+                defaultValue={name}
+                type='search'
+                onChange={onNameHandler}
+                variant="standard"
+              />
+              <Button type='submit' style={{marginTop:'10px'}} >
+                확인
+              </Button>
             </form>
           </div>
           <div style={{display: (isToggle.name ? "block" : "none"), cursor: "pointer"}} onClick={() => setToggle({...isToggle, nameInput: !isToggle.nameInput})}>
@@ -128,8 +139,20 @@ export default function ProfileLeft() {
           </div>
           <div style={{display: (isToggle.infoInput ? "block" : "none")}}>
             <form onSubmit={onInfoSubmitHandler}>
-              <input id="info" type="text" placeholder={data?.info} value={info} onChange={onInfoHandler}/>
-              <button type="submit">확인</button>
+              <TextField
+                id='info'
+                // required
+                label="소개"
+                placeholder={data?.info}
+                defaultValue={info}
+                type='search'
+                onChange={onInfoHandler}
+                variant="standard"
+              />
+              <Button type='submit' style={{marginTop:'10px'}} >
+                확인
+              </Button>
+              
             </form>
           </div>
           <div style={{display: (isToggle.info ? "block" : "none"), cursor: "pointer"}} onClick={() => setToggle({...isToggle, infoInput: !isToggle.infoInput})}>

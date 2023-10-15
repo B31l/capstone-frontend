@@ -42,7 +42,7 @@ export default class Schedule extends React.PureComponent {
       addedAppointment: {}, // 추가되는 약속
       isNewAppointment: false, // 새로운 약속이 추가되었는가
       //하루의 시작과 끝 시간
-      startDayHour: 0,
+      startDayHour: 5,
       endDayHour: 24,
     };
 
@@ -161,7 +161,7 @@ export default class Schedule extends React.PureComponent {
 
     return (
       <Paper>
-        <Scheduler data={data} height="100%" >
+        <Scheduler data={data} height={780} >
           <ViewState currentDate={currentDate} />
           <EditingState
             onCommitChanges={this.commitChanges}
@@ -174,7 +174,7 @@ export default class Schedule extends React.PureComponent {
             //1시간 단위 표시
             cellDuration={60}
           />
-          <MonthView />
+          <MonthView/>
           <AllDayPanel />
           <EditRecurrenceMenu />
           <Appointments />

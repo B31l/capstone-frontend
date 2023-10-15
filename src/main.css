@@ -80,7 +80,7 @@ header {
   background: white;
 }
 header .header-in {
-  width: 1200px;
+  width: auto;
   margin: 0 auto;
   display: flex;
   height: 100%;

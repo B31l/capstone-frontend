@@ -4,9 +4,7 @@ import '../../main.css';
 import logo from '../../assets/images/logo.png';
 import { Button, ButtonGroup } from '@mui/material';
 import DescriptionIcon from '@mui/icons-material/Description';
-import WorkspacesIcon from '@mui/icons-material/Workspaces';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import HeaderTools from './HeaderTools';
 import HeaderLogout from './HeaderLogout';
 import HeaderSearch from './HeaderSearch';
 
@@ -15,7 +13,6 @@ export default function Header() {
     <header>
       <div className="header-in">
         <div className="header-left">
-          {/* <HeaderDrawer /> */}
           <Link to="/" className="header-button home">
             <img src={logo} alt="logo"/>
           </Link>
@@ -26,18 +23,12 @@ export default function Header() {
                 Notes
               </Button>
             </Link>
-            {/* 그룹 빼기 */}
-            {/* <Link to="/group" className="nav-link">
-              <Button variant="text" startIcon={<WorkspacesIcon />}>
-                Groups
-              </Button>
-            </Link> */}
+            
             <Link to="/scheduler" className="nav-link">
               <Button variant="text" startIcon={<CalendarMonthIcon />}>
                 Calendar
               </Button>
             </Link>
-            {/* <HeaderTools /> */}
             <HeaderSearch/>
           </ButtonGroup>
         </div>

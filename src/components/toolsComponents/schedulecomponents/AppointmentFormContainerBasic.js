@@ -136,21 +136,21 @@ export default class AppointmentFormContainerBasic extends React.PureComponent {
               <div className={classes.wrapper}>
                 <Create className={classes.icon} color="action" />
                 <TextField
-                  {...textEditorProps('title')}
+                  {...textEditorProps('일정')}
                 />
               </div>
               <div className={classes.wrapper}>
                 <CalendarToday className={classes.icon} color="action" />
                 <LocalizationProvider dateAdapter={AdapterMoment}>
                   <DateTimePicker
-                    label="Start Date"
+                    label="시작일"
                     renderInput={
                       props => <TextField className={classes.picker} {...props} />
                     }
                     {...startDatePickerProps}
                   />
                   <DateTimePicker
-                    label="End Date"
+                    label="마감일"
                     renderInput={
                       props => <TextField className={classes.picker} {...props} />
                     }
@@ -161,13 +161,13 @@ export default class AppointmentFormContainerBasic extends React.PureComponent {
               <div className={classes.wrapper}>
                 <LocationOn className={classes.icon} color="action" />
                 <TextField
-                  {...textEditorProps('location')}
+                  {...textEditorProps('장소')}
                 />
               </div>
               <div className={classes.wrapper}>
                 <Notes className={classes.icon} color="action" />
                 <TextField
-                  {...textEditorProps('notes')}
+                  {...textEditorProps('메모 ... ')}
                   multiline
                   rows="6"
                 />
