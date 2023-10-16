@@ -22,16 +22,23 @@ export default function Groups() {
   const [chatBody, setChatBody] = useState(''); 
   const { groupid } = useParams();
   const user_id = useUser().uid;
-  
-
+ 
   useEffect(() => {
     const url = `ws://localhost:8000/ws/${clientId}`;
     const ws = new WebSocket(url);
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'connect' }));
+    console.log('connect');
+
     ws.onmessage = function (e) {
-      const data = JSON.parse(e.data);
+      const message = e.data;
+      console.log("Received Message", message);
+
+      const data = JSON.parse(message);
       // console.log(data, [...messages, data]);
       // setMessages([...messages, data]);
       setMessages(prevMessages => [...prevMessages , data]); 
+      console.log("Received Messages", messages);
+
     };
     ws.onopen = () => ws.send(JSON.stringify({ type: 'connect' }));
     setWebsckt(ws);
@@ -46,7 +53,7 @@ export default function Groups() {
     axios.get(`http://localhost:8000/chat/`).then((res) => {
       setMessages(res.data);
     });
-  }, [groupid]);
+  }, [groupid, messages]); // messages를 의존성 배열에 추가
 
 
 
@@ -66,7 +73,7 @@ export default function Groups() {
     })
     .then((res) => {
       console.log("채팅 전송 완료");
-      setMessages(prevMessages => [...prevMessages, res.data]);
+      setMessages(prevMessages => [...prevMessages , res.data]); 
       
       // 채팅 입력 필드 초기화
       setMessage('');
@@ -75,6 +82,7 @@ export default function Groups() {
       // 웹소켓으로 메시지 전송
       if (websckt && websckt.readyState === WebSocket.OPEN) {
         websckt.send(JSON.stringify({ message: chatBody }));
+        console.log({chatBody});
       }
     })
     .catch((error) => {
