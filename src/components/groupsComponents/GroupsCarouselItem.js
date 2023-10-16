@@ -64,7 +64,7 @@ export default function GroupCarouselItem({group}) {
     if (creator) {
         axios.delete(`http://localhost:8000/group/delete/${group.id}`)    
         .then((res) => {
-            window.location.href = '/group';
+            window.location.reload();
         }).catch((error) => {
           console.error('그룹 삭제 중 오류가 발생했습니다:', error);
         });

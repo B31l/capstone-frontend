@@ -85,11 +85,13 @@ export default function Groups() {
 
   return (
     <div style={{width:'100%', height:'80%'}}>
-      <h1>{readGroup.title}</h1>
-      <h2>your client id: {clientId} </h2>
+      <div style={{display:'flex'}}>
+      <h3 style={{width:'50%'}}>{readGroup.info}</h3>
+      <h4 style={{textAlign:'right', width:'50%'}}>your client id: {clientId} </h4>
+      </div>
       <div className="chat-outerContainer">
         <div className="Container">
-          <InfoBar room={readGroup.info}/>
+          <InfoBar room={readGroup.title}/>
           <Messages messages={messages.filter(message => message.group_id === readGroup.id )} name={user_id} />
           <Input message={message} setMessage={setMessage} onChange={setChatBody} sendMessage={sendMessage}/>
         </div>

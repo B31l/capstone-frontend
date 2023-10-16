@@ -295,9 +295,10 @@ section {
   height: 100%;
 }
 .note-wrapper .note-list {
-  width: 20rem;
+  width: 100%;
+  border-radius: 1%;
   background: white;
-  outline: 1px solid #dadde6;
+  outline: 0px solid #dadde6;
   margin-right: 0.5rem;
 }
 .note-wrapper .markdown-viewer {
@@ -388,11 +389,38 @@ section {
   font-size: 0.75rem;
 }
 
+.groups-carousel-profile {
+  display: flex;
+  padding: 0.1rem;
+  /* overflow-x: scroll; */
+  flex-wrap: wrap; /* 줄 바꿈을 허용 */
+  width: 75rem;
+}
+.groups-carousel-profile::-webkit-scrollbar {
+  display: none;
+}
+.groups-carousel-profile .groups-carousel-item {
+  width: 13rem;
+  height: 8rem;
+  margin-right: 1rem;
+  margin-bottom: 1rem;
+  /* outline: 3px solid #838896; */
+  background-color: #d8dce4;
+  border-radius: 8px;
+}
+.groups-carousel-profile .groups-carousel-item img {
+  width: 14rem;
+  height: 8rem;
+}
+
 .groups-carousel {
   display: flex;
   padding: 0.5rem;
   overflow-x: scroll;
+  
 }
+
+
 .groups-carousel::-webkit-scrollbar {
   display: none;
 }
@@ -400,8 +428,9 @@ section {
   width: 14rem;
   height: 8rem;
   margin-right: 1rem;
-  outline: 1px solid #ccc;
+  /* outline: 1px solid #ccc; */
   border-radius: 8px;
+  background-color: #e5eaf4;
 }
 .groups-carousel .groups-carousel-item img {
   width: 14rem;

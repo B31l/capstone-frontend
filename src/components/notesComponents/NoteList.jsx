@@ -3,6 +3,7 @@ import axios from 'axios';
 import Note from '../../pages/Note';
 import { Link } from 'react-router-dom';
 import useUser from '../../hooks/useUser';
+import NotesCarouselItem from './NotesCarouselItem';
 
 // 노트 리스트를 보여주는 함수
 export default function NoteList() {
@@ -21,14 +22,12 @@ export default function NoteList() {
 
 
   return (
-    <div className="note-list">
-      <ul>
+    <div>
+      <div className="groups-carousel-profile">
         {notes.map((element) => (
-          <li key={element.id}>
-            <Link to={`/note/${element.id}`}>{element.title}</Link>
-            </li>
+            <NotesCarouselItem key={element.id} note={element.id} title={element.title} />
         ))}
-      </ul>
+      </div>
       {/* <ul>
         <h5>내가 작성한 글</h5>
         {filteredNote.map((element) =>(
@@ -37,6 +36,7 @@ export default function NoteList() {
           </li>
         ))}
       </ul> */}
+      
     </div>
   );
 }

@@ -7,7 +7,7 @@ import styled from "styled-components";
 
 const StyledScrollToBottom = styled(BasicScrollToBottom)
   `
-  padding: 5% 0;
+  padding: 1% 0;
   overflow: auto;
   flex: auto;
   `;

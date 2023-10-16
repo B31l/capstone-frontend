@@ -30,10 +30,14 @@ export default function Notes() {
   
   return (
     <>
-      <div style={{textAlign:"end"}}>
-        <Button startIcon={<AddIcon/>} onClick={openNewWindow}>
+      <div style={{display:'flex'}}>
+        <h1 style={{fontWeight:'bold', width:'50%'}}>나의 노트</h1>
+      <div style={{textAlign:"end", width:'50%'}}>
+        <Button style={{marginTop:'20px', fontSize:'20px', fontWeight:'600'}} onClick={openNewWindow}>
+        <AddIcon/>
           CREATE
         </Button>
+      </div>
       </div>
       <div className="note-wrapper">
         <NoteList />

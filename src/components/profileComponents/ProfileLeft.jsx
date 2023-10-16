@@ -1,11 +1,16 @@
 import * as React from 'react';
+
+
 import '../../main.css';
-import { Card, CardContent, CardMedia, Typography, TextField, Button } from '@mui/material';
+import { Card, CardContent, CardMedia, Typography, TextField, Button, Modal, Box} from '@mui/material';
 import GroupCarouselItem from '../groupsComponents/GroupsCarouselItem';
 import axios from 'axios';
 import useUser from '../../hooks/useUser';
+import GroupsAdd from '../groupsComponents/GroupsAdd';
 
 export default function ProfileLeft() {
+
+  
   const user = useUser();
   const [data, setData] = React.useState();
   const [part, setPart] = React.useState();
@@ -74,14 +79,17 @@ export default function ProfileLeft() {
   }, []);
 
   return (
-    <>
+    <div>
     <Card sx={{ width: "100%", maxHeight: "50%", marginRight: '16px' , display:'flex'}}>
       <CardMedia
         sx={{height:195, width:240, margin:"5px"}}
         image={data?.photo_url}
         title="green iguana"
       />
-      <CardContent sx={{ width: "100%" }}>
+      <CardContent sx={{ width: "100%" }} >
+      <Typography variant="body2" style={{textAlign:'end'}}>
+          [ UID: {data?.id} ]
+        </Typography>
         <div
           style={{
             display: "flex", flexDirection: "row"
@@ -91,7 +99,7 @@ export default function ProfileLeft() {
         >
 
           <div style={{display: (isToggle.nameInput ? "none" : "block")}}>
-            <Typography gutterBottom variant="h3" component="div">
+            <Typography gutterBottom variant="h3" component="div" style={{fontWeight:"bold",marginBottom:'30px'}}>
               {data?.name}
             </Typography>
           </div>
@@ -121,9 +129,7 @@ export default function ProfileLeft() {
         </div>
 
 
-        <Typography variant="body2">
-          [ UID: {data?.id} ]
-        </Typography>
+        
         <div
           style={{
             display: "flex", flexDirection: "row"
@@ -133,7 +139,7 @@ export default function ProfileLeft() {
         >
 
           <div style={{display: (isToggle.infoInput ? "none" : "block")}}>
-            <Typography variant="body2">
+            <Typography variant="body2" style={{fontWeight:"550"}}>
               {data?.info || "아직 소개를 설정하지 않았어요!"}
             </Typography>
           </div>
@@ -161,20 +167,22 @@ export default function ProfileLeft() {
             </Typography>
           </div>
         </div>
-
-     
+        
       </CardContent>
     </Card>
     <p></p>
-    <Card>
-      <h3 style={{marginLeft: 8}}>가입한 스터디 그룹</h3>
+    <Card sx={{height:'13rem'}}>
+      <div style={{display:'flex'}}>
+      <h3 style={{marginLeft: 8, width:'50%'}}>{data?.name}의 스터디그룹</h3>
+      <GroupsAdd/>
+      </div>
       <div className="groups-carousel">
         {part?.map((group) => (
             <GroupCarouselItem key={group.id} group={group} />
         ))}
       </div>
     </Card>
-    </>
+    </div>
   );
 }
 

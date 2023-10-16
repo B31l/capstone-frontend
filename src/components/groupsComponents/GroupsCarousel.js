@@ -3,7 +3,7 @@ import '../../main.css';
 import GroupCarouselItem from './GroupsCarouselItem';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
-
+import GroupsAdd from './GroupsAdd';
 
 
 export default function GroupCarousel() {
@@ -22,8 +22,11 @@ export default function GroupCarousel() {
 
   return (
     <>
-      <h1>당신을 위한 스터디 그룹</h1>
-      <div className="groups-carousel">
+      <div style={{display:'flex'}}>
+      <h1 style={{width:'50%'}}>당신을 위한 스터디 그룹</h1>
+      <GroupsAdd/>
+      </div>
+      <div className="groups-carousel-profile">
         {groups.map((group) => (
             <GroupCarouselItem key={group.id} group={group} />
         ))}

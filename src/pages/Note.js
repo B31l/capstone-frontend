@@ -36,6 +36,8 @@ export default function Note() {
 
   const deleteNote = () => {
     if (writer_id === isWriter) {
+      console.log({writer_id})
+      console.log({isWriter})
       axios.delete(`http://localhost:8000/note/delete/${nid}`).then((res) => {
         setIsDeleted(true); 
       }).catch((error) => {
