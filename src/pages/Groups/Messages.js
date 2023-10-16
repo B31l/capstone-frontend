@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useS} from 'react';
+import React, {useEffect, useRef} from 'react';
 
 import BasicScrollToBottom from "react-scroll-to-bottom";
 import Message from "./Message";
