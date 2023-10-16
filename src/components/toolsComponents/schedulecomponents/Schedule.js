@@ -160,6 +160,7 @@ export default class Schedule extends React.PureComponent {
       this.state;
 
     return (
+      <div className="scheduler-container">
       <Paper>
         <Scheduler data={data} height={780} >
           <ViewState currentDate={currentDate} />
@@ -173,8 +174,10 @@ export default class Schedule extends React.PureComponent {
             endDayHour={endDayHour}
             //1시간 단위 표시
             cellDuration={60}
+            crossScrollingEnabled
           />
-          <MonthView/>
+          <MonthView
+            scrollingEnabled/>
           <AllDayPanel />
           <EditRecurrenceMenu />
           <Appointments />
@@ -224,6 +227,7 @@ export default class Schedule extends React.PureComponent {
           <AddIcon />
         </StyledFab>
       </Paper>
+      </div>
     );
   }
 }

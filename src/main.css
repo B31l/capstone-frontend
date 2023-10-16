@@ -418,6 +418,7 @@ section {
   zoom: 0.9;
   height: 51rem;
   padding: 0.5rem;
+  overflow: auto;
 }
 .css-1ps6pg7-MuiPaper-root td {
   border: 1px solid white !important;
@@ -459,6 +460,13 @@ section {
 
 .Overlay-fullSize {
   width: 35rem !important;
+}
+
+.scheduler-container {
+  display: flex;
+  justify-content: center; /* 가로 중앙 정렬 */
+  align-items: center; /* 세로 중앙 정렬 */
+  height: 100vh; /* 원하는 높이 설정 */
 }
 
 /*# sourceMappingURL=main.css.map */

@@ -64,7 +64,7 @@ export const StyledDiv = styled('div')(({ theme }) => ({
   export const StyledFab = styled(Fab)(({ theme }) => ({
     [`&.${classes.addButton}`]: {
       position: 'absolute',
-      bottom: theme.spacing(3),
+      bottom: theme.spacing(0),
       right: theme.spacing(4),
     },
   }));
