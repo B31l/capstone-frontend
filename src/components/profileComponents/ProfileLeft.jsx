@@ -47,9 +47,9 @@ export default function ProfileLeft() {
   const getData = async () => {
     try {
       const uid = user.uid;
-      const res = await axios.get(`http://localhost:8000/user/${uid}`)
+      const res = await axios.get(`http://3.34.108.172/user/${uid}`)
       setData(res.data)
-      const res_participation = await axios.get(`http://localhost:8000/user/participation/${uid}`)
+      const res_participation = await axios.get(`http://3.34.108.172/user/participation/${uid}`)
       setPart(res_participation.data)
     } catch (err) {
       console.error(err)
@@ -65,7 +65,7 @@ export default function ProfileLeft() {
       console.log('form:', form)
       console.log(uid)
       const res = await axios.put(
-        `http://localhost:8000/user/edit/${uid}`,
+        `http://3.34.108.172/user/edit/${uid}`,
         JSON.stringify(form),
         {headers: {"Content-Type": 'application/json'}}
       );

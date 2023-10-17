@@ -32,7 +32,7 @@ export default function Cal() {
 const handleAddTodo = () => {
     if (!inputValue) return;
 
-    axios.post(`http://localhost:8000/todo/new?writer_id=${writer_id}`, { task: inputValue, date: selectedDate })
+    axios.post(`http://3.34.108.172/todo/new?writer_id=${writer_id}`, { task: inputValue, date: selectedDate })
         .then((res) => {
             console.log('todo 추가 성공');
             setTodos((prevTodos) => ({
@@ -50,7 +50,7 @@ const handleAddTodo = () => {
 
 // todo 삭제
 const deleteTodo = (id) => {
-    axios.delete(`http://localhost:8000/todo/delete/${id}`)
+    axios.delete(`http://3.34.108.172/todo/delete/${id}`)
         .then((res) => {
             console.log('todo 삭제 성공');
             setTodos((prevTodos) => ({
@@ -74,7 +74,7 @@ const handleToggleTodo = (id) => {
          let targetItem={...newToDos[selectedDate][targetIndex]};
          targetItem.isCompleted=!targetItem.isCompleted;
 
-         axios.put(`http://localhost:8000/todo/edit/${id}`, { isCompleted: targetItem.isCompleted })
+         axios.put(`http://3.34.108.172/todo/edit/${id}`, { isCompleted: targetItem.isCompleted })
          .then(res => console.log('todo 완료 여부 반영 성공'))
          .catch(error => console.error(error));
 
@@ -103,7 +103,7 @@ const handleEditTodo = (id, newTask) => {
        let targetItem={...newToDos[selectedDate][targetIndex]};
        targetItem.task = newTask;
 
-       axios.put(`http://localhost:8000/todo/edit/${id}`, { task: newTask })
+       axios.put(`http://3.34.108.172/todo/edit/${id}`, { task: newTask })
        .then(res => console.log('todo 수정 성공'))
        .catch(error => console.error(error));
        
@@ -126,7 +126,7 @@ const handleEditSubmit = () => {
 };
 
 React.useEffect(() => {
-  axios.get(`http://localhost:8000/todo/`).then((res) => setShowTodo(res.data.filter(showtodo => showtodo.writer_id === writer_id)))
+  axios.get(`http://3.34.108.172/todo/`).then((res) => setShowTodo(res.data.filter(showtodo => showtodo.writer_id === writer_id)))
 }, []);
 
 React.useEffect(() =>{

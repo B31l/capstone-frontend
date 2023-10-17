@@ -50,7 +50,7 @@ export default function KakaoCallback() {
 
       try {
         let foo = await axios.post(
-          "http://localhost:8000/user/signin",
+          "http://3.34.108.172/user/signin",
           JSON.stringify(sign_in_form),
           {headers: {"Content-Type": 'application/json'}}
         )
@@ -64,7 +64,7 @@ export default function KakaoCallback() {
         if (error.response.status === 404) {
           console.log('데이터 X >>> 회원가입합니다.');
           let foo = await axios.post(
-            "http://localhost:8000/user/signup",
+            "http://3.34.108.172/user/signup",
             JSON.stringify(sign_up_form),
             {headers: {"Content-Type": 'application/json'}}
           );

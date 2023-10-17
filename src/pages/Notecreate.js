@@ -31,7 +31,7 @@ export default function Notecreate() {
       tags: []
     };
 
-    axios.post(`http://localhost:8000/note/new?writer_id=${writer_id}`, noteData)
+    axios.post(`http://3.34.108.172/note/new?writer_id=${writer_id}`, noteData)
       .then((res) => {
         setIsSaved(true); 
         window.opener.location.reload(); 

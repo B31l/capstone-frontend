@@ -19,7 +19,7 @@ export default function GroupCarouselItem({note, title}) {
   const {nid} = useParams();
 
   useEffect(() => {
-    axios.get(`http://localhost:8000/note/${note}`).then((res) => 
+    axios.get(`http://3.34.108.172/note/${note}`).then((res) => 
     {setReadNote(res.data);
       setNewtitle(res.data.title);
       setNewBody(res.data.body); 
@@ -44,7 +44,7 @@ export default function GroupCarouselItem({note, title}) {
     console.log({isWriter})
     if (writer_id === isWriter) {
       
-      axios.delete(`http://localhost:8000/note/delete/${note}`).then((res) => {
+      axios.delete(`http://3.34.108.172/note/delete/${note}`).then((res) => {
         setIsDeleted(true); 
       }).catch((error) => {
         console.error('노트 삭제 중 오류가 발생했습니다:', error);

@@ -3,7 +3,7 @@ const fastapi = (operation, url, params, success_callback, failure_callback) => 
     let content_type = 'application/json'
     let body = JSON.stringify(params)
 
-    let _url = "http://localhost:8000" + url
+    let _url = "http://3.34.108.172" + url
     if (method === 'get') {
         _url += "?" + new URLSearchParams(params)
     }

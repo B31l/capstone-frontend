@@ -24,7 +24,7 @@ export default function Groups() {
   const user_id = useUser().uid;
  
   useEffect(() => {
-    const url = `ws://localhost:8000/ws/${clientId}`;
+    const url = `ws://3.34.108.172/ws/${clientId}`;
     const ws = new WebSocket(url);
     ws.onopen = () => ws.send(JSON.stringify({ type: 'connect' }));
     console.log('connect');
@@ -47,10 +47,10 @@ export default function Groups() {
   }, [clientId]);
 
   useEffect(() => {
-    axios.get(`http://localhost:8000/group/${groupid}`).then((res) => 
+    axios.get(`http://3.34.108.172/group/${groupid}`).then((res) => 
     {setReadGroup(res.data);
     });
-    axios.get(`http://localhost:8000/chat/`).then((res) => {
+    axios.get(`http://3.34.108.172/chat/`).then((res) => {
       setMessages(res.data);
     });
   }, [groupid, messages]); // messages를 의존성 배열에 추가
@@ -67,7 +67,7 @@ export default function Groups() {
   const sendMessage = () => {
     const offset = new Date().getTimezoneOffset() * 60000;
     
-    axios.post(`http://localhost:8000/chat/new?group_id=${groupid}&writer_id=${user_id}`, {
+    axios.post(`http://3.34.108.172/chat/new?group_id=${groupid}&writer_id=${user_id}`, {
       body: chatBody,
       time: new Date(Date.now() - offset)
     })

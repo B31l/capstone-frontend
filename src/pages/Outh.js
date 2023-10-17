@@ -6,11 +6,11 @@ export default function Auth({ social }) {
   let temp = '';
   // useEffect(() => {
   //   axios
-  //     .get('http://localhost:8000/kakao')
+  //     .get('http://3.34.108.172/kakao')
   //     .then((res) => setData(JSON.stringify(res)))
   //     .catch((err) => console.error('에러:', err));
   // }, []);
-  fetch('http://localhost:8000/').then((res) => setData(JSON.stringify(res)));
+  fetch('http://3.34.108.172/').then((res) => setData(JSON.stringify(res)));
   return (
     <div class="res">
       <p>{data ? data : 'ㅂㅇ'}</p>

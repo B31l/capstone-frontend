@@ -62,7 +62,7 @@ export default function GroupCarouselItem({group}) {
   // 그룹 삭제
   const deleteGroup = () => {
     if (creator) {
-        axios.delete(`http://localhost:8000/group/delete/${group.id}`)    
+        axios.delete(`http://3.34.108.172/group/delete/${group.id}`)    
         .then((res) => {
             window.location.reload();
         }).catch((error) => {

@@ -29,7 +29,7 @@ export default function Home() {
 
   const getData = async () => {
     try {
-      const res = await axios.get(`http://localhost:8000/user/${uid}`)
+      const res = await axios.get(`http://3.34.108.172/user/${uid}`)
       setData(res.data)
     } catch (err) {
       setNothing(true);
@@ -51,7 +51,7 @@ export default function Home() {
         info : roomDescription
     };
 
-    axios.post(`http://localhost:8000/group/new?creator_id=${creator_id}`, GroupData)
+    axios.post(`http://3.34.108.172/group/new?creator_id=${creator_id}`, GroupData)
     .then((res) => {
         console.log(res.data)
     })

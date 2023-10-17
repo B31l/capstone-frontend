@@ -13,7 +13,7 @@ export default function NoteList() {
   const writer_id = user.uid;
 
   useEffect(() => {
-    axios.get('http://localhost:8000/note').then((res) => setNotes(res.data));
+    axios.get('http://3.34.108.172/note').then((res) => setNotes(res.data));
   }, []);
 
   // 작성자에 맞게 필터링된 노트 

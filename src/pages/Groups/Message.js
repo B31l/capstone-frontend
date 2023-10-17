@@ -9,11 +9,11 @@ function Message({ message: { writer_id, body }, name }) {
 
   useEffect(() => {
     if (writer_id === name) {
-      axios.get(`http://localhost:8000/user/${name}`)
+      axios.get(`http://3.34.108.172/user/${name}`)
         .then((res) => setSenderName(res.data.name))
         .catch((error) => console.error('사용자 정보를 가져오는 중 오류 발생:', error));
     } else {
-      axios.get(`http://localhost:8000/user/${writer_id}`)
+      axios.get(`http://3.34.108.172/user/${writer_id}`)
         .then((res) => setSenderName(res.data.name))
         .catch((error) => console.error('사용자 정보를 가져오는 중 오류 발생:', error));
     }

@@ -2,8 +2,8 @@ import * as React from 'react';
 
 const saveNote = ({ text, writer_id }) => {
   console.log(text);
-  axios.post(`http://localhost:8000/note/new?writer_id=${writer_id}`)
-  return axios.put(`http://localhost:8000/note/create/new`);
+  axios.post(`http://3.34.108.172/note/new?writer_id=${writer_id}`)
+  return axios.put(`http://3.34.108.172/note/create/new`);
 };
 
 export default function NoteNav() {

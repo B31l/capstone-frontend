@@ -10,7 +10,7 @@ export default function GroupCarousel() {
   const [groups, setGroups] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:8000/group')
+    axios.get('http://3.34.108.172/group')
         .then((res) => {
           setGroups(res.data);
         })

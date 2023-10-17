@@ -25,7 +25,7 @@ export default function Note() {
   const writer_id = user.uid;
   
   useEffect(() => {
-    axios.get(`http://localhost:8000/note/${nid}`).then((res) => 
+    axios.get(`http://3.34.108.172/note/${nid}`).then((res) => 
     {setReadNote(res.data);
       setNewtitle(res.data.title);
       setNewBody(res.data.body); 
@@ -38,7 +38,7 @@ export default function Note() {
     if (writer_id === isWriter) {
       console.log({writer_id})
       console.log({isWriter})
-      axios.delete(`http://localhost:8000/note/delete/${nid}`).then((res) => {
+      axios.delete(`http://3.34.108.172/note/delete/${nid}`).then((res) => {
         setIsDeleted(true); 
       }).catch((error) => {
         console.error('노트 삭제 중 오류가 발생했습니다:', error);
@@ -63,7 +63,7 @@ export default function Note() {
       };
     
       if (writer_id === isWriter) {
-        axios.put(`http://localhost:8000/note/edit/${nid}`, updateData)
+        axios.put(`http://3.34.108.172/note/edit/${nid}`, updateData)
           .then((res) => {
             console.log('노트가 성공적으로 업데이트되었습니다:', res.data);
             setIsEdited(true);

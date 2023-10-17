@@ -40,7 +40,7 @@ export default function GroupsAdd ()  {
             info : roomDescription
         };
     
-        axios.post(`http://localhost:8000/group/new?creator_id=${creator_id}`, GroupData)
+        axios.post(`http://3.34.108.172/group/new?creator_id=${creator_id}`, GroupData)
         .then((res) => {
             console.log(res.data)
             window.location.href = `/g/${res.data.id}`;
