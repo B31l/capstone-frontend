@@ -58,7 +58,7 @@ export default function KakaoCallback() {
         authorize({
           uid: foo.data.id,
         });
-        window.location.href = `http://localhost:3000`;
+        window.location.reload();
       }
       catch(error) {
         if (error.response.status === 404) {
@@ -71,7 +71,7 @@ export default function KakaoCallback() {
           authorize({
             uid: foo.data.id,
           });
-          window.location.href = `http://localhost:3000`;
+          window.location.reload();
         }
       }
 

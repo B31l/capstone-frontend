@@ -13,6 +13,7 @@ export default function GroupCarousel() {
     axios.get('http://3.34.108.172/group')
         .then((res) => {
           setGroups(res.data);
+          console.log(res.data)
         })
         .catch((error) => {
             console.log(error);

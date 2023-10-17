@@ -69,7 +69,7 @@ export default function ProfileLeft() {
         JSON.stringify(form),
         {headers: {"Content-Type": 'application/json'}}
       );
-      window.location.href = `http://localhost:3000`;
+      window.location.reload();
     } catch (err) {
       console.error(err)
     }

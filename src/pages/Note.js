@@ -83,14 +83,17 @@ export default function Note() {
 
   return (
     <>
-      
       <div style={{textAlign:"end"}}>
-        <Button startIcon={<DriveFileRenameOutlineIcon/>} onClick={editNote}>
-            EDIT
-          </Button>
-          <Button startIcon={<DeleteSweepIcon/>} onClick={deleteNote}>
-            DELETE
-          </Button>
+          {(writer_id === isWriter) && (
+            <>
+            <Button startIcon={<DriveFileRenameOutlineIcon/>} onClick={editNote}>
+              EDIT
+            </Button>
+            <Button startIcon={<DeleteSweepIcon/>} onClick={deleteNote}>
+              DELETE
+            </Button>
+            </>
+          )}
       </div>
       <div className="whsiwyg-wrapper">
        <WhsiwygTitle value={newtitle} onChange={setNewtitle} />

@@ -58,7 +58,7 @@ export default function Groups() {
 
 
   useEffect(() => {
-    axios.get(`http://127.0.0.1:8000/group/participants?group_id=${groupid}`).then((res) =>
+    axios.get(`http://3.34.108.172/group/participants?group_id=${groupid}`).then((res) =>
       setUsers(res.data)
     );
   }, []);

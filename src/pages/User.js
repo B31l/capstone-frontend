@@ -77,9 +77,6 @@ export default function Home() {
   return (
     <>
       <div style={{textAlign:"end"}} >
-        <Button style={{height:'40px'}} size='large' startIcon={<AddCircleIcon /> } onClick={() => modalOpen()}>
-          <h3>이 유저를 그룹에 초대하기(모달은 완성해야 함)</h3>
-        </Button>
         <Modal
               open={open}
               onClose={modalClose}

@@ -6,8 +6,9 @@ import axios from 'axios';
 import useUser from '../../hooks/useUser';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditNoteIcon from '@mui/icons-material/EditNote';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
-export default function GroupCarouselItem({note, title}) {
+export default function NoteCarouselItem({note, title}) {
   const [isDeleted, setIsDeleted] = useState(false); 
   const user = useUser(); 
   const writer_id = user.uid;
@@ -19,8 +20,8 @@ export default function GroupCarouselItem({note, title}) {
   const {nid} = useParams();
 
   useEffect(() => {
-    axios.get(`http://3.34.108.172/note/${note}`).then((res) => 
-    {setReadNote(res.data);
+    axios.get(`http://3.34.108.172/note/${note}`).then((res) => {
+      setReadNote(res.data);
       setNewtitle(res.data.title);
       setNewBody(res.data.body); 
       setIsWriter(res.data.writer_id);
@@ -40,18 +41,11 @@ export default function GroupCarouselItem({note, title}) {
 
   // 노트 삭제
   const deleteNote = () => {
-    console.log({writer_id})
-    console.log({isWriter})
-    if (writer_id === isWriter) {
-      
-      axios.delete(`http://3.34.108.172/note/delete/${note}`).then((res) => {
-        setIsDeleted(true); 
-      }).catch((error) => {
-        console.error('노트 삭제 중 오류가 발생했습니다:', error);
-      });
-    } else {
-      console.log("작성자가 아닙니다. 노트를 삭제할 수 없습니다.");
-    }
+    axios.delete(`http://3.34.108.172/note/delete/${note}`).then((res) => {
+      setIsDeleted(true); 
+    }).catch((error) => {
+      console.error('노트 삭제 중 오류가 발생했습니다:', error);
+    });
   };
 
   if (isDeleted) {
@@ -68,14 +62,16 @@ export default function GroupCarouselItem({note, title}) {
       >
         {showIcon ? (
           <Box sx={{alignItems: 'center',m:1, display:'flex', color: 'white'}}>
-          
-          <Tooltip title="노트를 수정합니다.">
-          <IconButton href={`/note/${note}`} ><EditNoteIcon sx={{fontSize:'30px'}} /></IconButton>
-          </Tooltip>
-          <Tooltip title="노트를 삭제합니다.">
-          <IconButton onClick={deleteNote}><DeleteIcon sx={{fontSize:'30px'}} /></IconButton>
-          </Tooltip>
-        </Box>
+          {(writer_id === isWriter) ? (
+            <Tooltip title="노트를 수정합니다.">
+              <IconButton href={`/note/${note}`} ><EditNoteIcon sx={{fontSize:'30px'}} /></IconButton>
+            </Tooltip>
+            ) : (
+              <IconButton href={`/note/${note}`} ><VisibilityIcon sx={{fontSize:'30px'}} /></IconButton>
+          )}
+
+          {(writer_id === isWriter) && (<IconButton onClick={deleteNote}><DeleteIcon sx={{fontSize:'30px'}} /></IconButton>)}
+          </Box>
         ) : (
           <h4>{title}</h4>
         )}
