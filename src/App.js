@@ -41,6 +41,7 @@ export default function App() {
           <Route path="/" element={user ? (<Home />) : (<HomeNoLogin />)} />
           <Route path="/oauth/kakao/callback" element={<KakaoCallback />} />
           <Route path="/notes" element={<Notes/>} />
+          <Route path="/notes/:uid" element={<Notes/>} />
           <Route path="/notecreate" element={<Notecreate />} />
 
 
