@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 
-import Goal from '../components/toolsComponents/Goal';
-import StudyTime from '../components/toolsComponents/StudyTime';
-import Schedule from '../components/toolsComponents/schedulecomponents/Schedule';
 import Cal from '../components/toolsComponents/Cal';
 export default function Tools() {
   const [userStudyTime] = useState(120);
@@ -13,16 +10,16 @@ export default function Tools() {
   }
 
   return (
-    <div>
+    <div > 
       <p></p>
 
       {/* <Goal></Goal> */}
-      <div className="myLists">
+      <div className="myLists" >
         {/* <StudyGroup groups={userGroups} a href></StudyGroup> */}
         {/* <Todolist></Todolist> */}
         <Cal></Cal>
       </div>
-      {/* <p></p> */}
+      <p></p>
       {/* <Schedule></Schedule> */}
       {/* <StudyTime studyTime={userStudyTime}></StudyTime> */}
       {/* <button onClick={MoveToEdit}>수정</button> */}

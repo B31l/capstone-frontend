@@ -10,7 +10,7 @@
     line-height: 1.5em;
 }
 .react-calendar__navigation button {
-    color: #4E9F3D;
+    color: #606a80;
     min-width: 50px;
     background: none;
     font-size: 20px;
@@ -34,7 +34,7 @@ abbr[title] {
 .react-calendar__tile:enabled:hover,
 .react-calendar__tile:enabled:focus {
     background: #f8f8fa;
-    color: #4E9F3D;
+    color: #606a80;
     border-radius: 100px;
 }
 .react-calendar__tile--now,
@@ -42,28 +42,28 @@ abbr[title] {
   background: transparent;
   border-radius: 100px;
   font-weight: bold;
-  color: #4E9F3D;
+  color: #606a80;
 }
 .react-calendar__tile--now:enabled:hover,
 .react-calendar__tile--now:enabled:focus {
     background: #4E9F3D33;
     border-radius: 100px;
     font-weight: bold;
-    color: #4E9F3D;
+    color: #606a80;
 }
 .react-calendar__tile--hasActive:enabled:hover,
 .react-calendar__tile--hasActive:enabled:focus {
     background: #f8f8fa;
 }
 .react-calendar__tile--active {
-    background: #4E9F3D;
+    background: #606a80;
     border-radius: 100px;
     font-weight: bold;
     color: white;
 }
 .react-calendar__tile--active:enabled:hover,
 .react-calendar__tile--active:enabled:focus {
-    background: #4E9F3D;
+    background: #606a80;
     color: white;
 }
 .react-calendar--selectRange .react-calendar__tile--hover {
@@ -71,7 +71,7 @@ abbr[title] {
 }
 .react-calendar__tile--range {
     background: #f8f8fa;
-    color: #4E9F3D;
+    color: #606a80;
     border-radius: 0;
 }
 .react-calendar__tile--rangeStart {
@@ -79,7 +79,7 @@ abbr[title] {
     border-bottom-right-radius: 100px;
     border-top-left-radius: 100px;
     border-bottom-left-radius: 100px;
-    background: #4E9F3D;
+    background: #606a80;
     color: white;
 }
 .react-calendar__tile--rangeEnd {
@@ -87,7 +87,7 @@ abbr[title] {
     border-bottom-left-radius: 100px;
     border-top-right-radius: 100px;
     border-bottom-right-radius: 100px;
-    background: #4E9F3D;
+    background: #606a80;
     color: white;
 }
 
@@ -119,9 +119,9 @@ abbr[title] {
 .dot { 
     width : 15px;
     height: 15px;
-    color: #1E5128;
+    color: #171a21;
     margin: 3px;
-    background : #D8E9A8;
+    background : #b7bcc7;
     border-radius: 100px;
     align-items: center;
     justify-content: center;

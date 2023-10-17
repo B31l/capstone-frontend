@@ -7,6 +7,7 @@ import GroupCarouselItem from '../groupsComponents/GroupsCarouselItem';
 import axios from 'axios';
 import useUser from '../../hooks/useUser';
 import GroupsAdd from '../groupsComponents/GroupsAdd';
+import Tools from '../../pages/Tools';
 
 export default function ProfileLeft() {
 
@@ -80,9 +81,10 @@ export default function ProfileLeft() {
 
   return (
     <div>
-    <Card sx={{ width: "100%", maxHeight: "50%", marginRight: '16px' , display:'flex'}}>
+    <div style={{display:'flex'}}>
+    <Card sx={{ width: "30%", height:"30rem",maxHeight: "80%", marginRight: '16px' }}>
       <CardMedia
-        sx={{height:195, width:240, margin:"5px"}}
+        sx={{height:300, width:"97%", margin:"5px"}}
         image={data?.photo_url}
         title="green iguana"
       />
@@ -167,9 +169,10 @@ export default function ProfileLeft() {
             </Typography>
           </div>
         </div>
-        
       </CardContent>
     </Card>
+    <Tools/>
+    </div>
     <p></p>
     <Card sx={{height:'13rem'}}>
       <div style={{display:'flex'}}>
