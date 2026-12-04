@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# StuDoIt
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+노트 작성, 그룹 채팅, 일정 관리를 제공하는 학습 지원 웹 서비스입니다.
 
-## Available Scripts
+- 기간: 2023.04–10 · 웹 저장소 기록 기준
+- 팀원: 함수종, 오혜민, 심지혜
+- 기술: React, Redux Toolkit, MUI, Toast UI Editor, FastAPI, MySQL
+- 백엔드: [capstone-backend](https://github.com/B31l/capstone-backend)
 
-In the project directory, you can run:
+## 주요 기능
 
-### `npm start`
+- 카카오 로그인
+- 마크다운·WYSIWYG 노트 작성 및 편집
+- 사용자 프로필 조회·수정
+- 그룹 생성·초대·채팅
+- 월간·주간 일정 UI
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 담당 작업
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 사용자 조회 페이지와 라우팅
+- 프로필 편집과 저장 결과 반영
+- 카카오 로그인·사용자 API 연동
+- 홈·노트·그룹 화면 통합 수정
+- 서버 WebSocket 연결 관리 코드 추가
 
-### `npm test`
+## 실행
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
+백엔드·MySQL·카카오 앱 설정이 필요합니다. 소스의 서버 주소와 로그인 콜백 주소를 실행 환경에 맞게 변경해야 합니다.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 개발 과정
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+초기 모바일 시제품과 이전 서버를 거쳐 웹 버전으로 개발했습니다. 최종 코드는 `capstone-frontend`와 `capstone-backend`에 있습니다.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+현재 환경에서의 실행과 채팅·일정 저장 동작은 재확인이 필요합니다.
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+<!-- 홍보영상·스크린샷, 공식 역할 분담 확인 후 추가 -->
